@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach TP SII — Oral 4h (Banque PT · ENS Paris-Saclay)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel-2:#1c222b; --border:#272e3a;
+  --txt:#e6edf3; --muted:#8b949e; --muted-2:#6e7681;
+  --accent:#58a6ff; --green:#3fb950; --red:#f85149; --amber:#d29922;
+  --teal:#39c5cf; --purple:#bc8cff; --orange:#db6d28; --indigo:#7c83ff; --pink:#f778ba;
+  --green-bg:rgba(63,185,80,.09); --green-br:rgba(63,185,80,.35);
+  --blue-bg:rgba(88,166,255,.09); --blue-br:rgba(88,166,255,.35);
+  --red-bg:rgba(248,81,73,.09);  --red-br:rgba(248,81,73,.35);
+  --amber-bg:rgba(210,153,34,.10); --amber-br:rgba(210,153,34,.38);
+  --radius:14px; --radius-s:10px;
+  --shadow:0 10px 30px -12px rgba(1,4,9,.6);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --display:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#f6f8fa; --panel:#ffffff; --panel-2:#f0f3f6; --border:#d6dde6;
+  --txt:#1f2328; --muted:#57606a; --muted-2:#838c96;
+  --accent:#0969da; --green:#1a7f37; --red:#cf222e; --amber:#9a6700;
+  --teal:#1b7c83; --purple:#8250df; --orange:#bc4c00; --indigo:#4f5bd5; --pink:#bf3989;
+  --green-bg:rgba(26,127,55,.08); --green-br:rgba(26,127,55,.30);
+  --blue-bg:rgba(9,105,218,.07); --blue-br:rgba(9,105,218,.30);
+  --red-bg:rgba(207,34,46,.07);  --red-br:rgba(207,34,46,.30);
+  --amber-bg:rgba(154,103,0,.09); --amber-br:rgba(154,103,0,.32);
+  --shadow:0 10px 30px -16px rgba(31,35,40,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(88,166,255,.30)}
+a{color:var(--accent);text-decoration:none}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+}
+.head-in{max-width:1280px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--accent),var(--indigo));color:#fff;font-weight:700;
+  font-family:var(--display);font-size:18px;box-shadow:0 6px 18px -6px var(--accent);
+}
+.brand h1{font-family:var(--display);font-size:16px;font-weight:700;margin:0;letter-spacing:-.2px;white-space:nowrap}
+.brand .sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.head-spacer{flex:1}
+.search-wrap{position:relative;flex:none;width:min(320px,38vw)}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted-2);pointer-events:none}
+#search{
+  width:100%;background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  color:var(--txt);font-family:var(--sans);font-size:13.5px;padding:9px 12px 9px 34px;outline:none;transition:.15s;
+}
+#search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--blue-bg)}
+#search::placeholder{color:var(--muted-2)}
+.theme-btn{
+  flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);
+  background:var(--panel);color:var(--txt);cursor:pointer;display:grid;place-items:center;transition:.15s;
+}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ===== TABS ===== */
+.tabs-scroll{max-width:1280px;margin:0 auto;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tabs{display:flex;gap:4px;padding:8px 0 0}
+.tab{
+  flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px;border:none;cursor:pointer;
+  background:transparent;color:var(--muted);font-family:var(--sans);font-size:13.5px;font-weight:600;
+  border-radius:9px 9px 0 0;border-bottom:2px solid transparent;transition:.15s;white-space:nowrap;
+}
+.tab .ti{font-size:15px;line-height:1}
+.tab:hover{color:var(--txt);background:var(--panel)}
+.tab.active{color:var(--txt);background:var(--panel);border-bottom-color:var(--accent)}
+.tab .cnt{font-size:11px;color:var(--muted-2);background:var(--panel-2);padding:1px 6px;border-radius:20px;font-weight:600}
+.tab.active .cnt{color:var(--accent)}
+
+/* ===== LAYOUT ===== */
+.layout{max-width:1280px;margin:0 auto;padding:22px;display:grid;grid-template-columns:232px 1fr;gap:26px;align-items:start}
+.sidebar{position:sticky;top:118px;align-self:start}
+.side-title{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted-2);font-weight:700;padding:0 10px 8px}
+.side-nav{display:flex;flex-direction:column;gap:1px}
+.side-link{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;
+  color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;border-left:2px solid transparent;transition:.13s;
+}
+.side-link:hover{color:var(--txt);background:var(--panel)}
+.side-link.active{color:var(--txt);background:var(--panel);border-left-color:var(--accent);font-weight:600}
+.side-link .n{font-size:11px;color:var(--muted-2);background:var(--panel-2);border-radius:20px;padding:0 6px;min-width:20px;text-align:center}
+.side-foot{margin-top:18px;padding:12px 10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted-2);line-height:1.5}
+
+.content{min-width:0}
+.tab-intro{
+  border:1px solid var(--border);background:linear-gradient(160deg,var(--panel),var(--bg));
+  border-radius:var(--radius);padding:20px 22px;margin-bottom:24px;
+}
+.tab-intro h2{font-family:var(--display);font-size:22px;margin:0 0 6px;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.tab-intro p{margin:0;color:var(--muted);font-size:14px;max-width:760px}
+
+.section{margin-bottom:34px;scroll-margin-top:120px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+.sec-head h3{font-family:var(--display);font-size:17px;font-weight:600;margin:0;letter-spacing:-.2px}
+.sec-head .cnt{font-size:11.5px;color:var(--muted-2);font-weight:600}
+
+/* ===== CARDS / ACCORDION ===== */
+.card{border:1px solid var(--border);background:var(--panel);border-radius:var(--radius);margin-bottom:11px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border))}
+.card.open{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:13px;padding:15px 17px;cursor:pointer;user-select:none}
+.card-head .chev{flex:none;color:var(--muted);transition:transform .25s;margin-left:auto}
+.card.open .card-head .chev{transform:rotate(90deg);color:var(--accent)}
+.card-title{font-weight:600;font-size:15px;letter-spacing:-.1px;flex:1;min-width:0}
+.badge{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:3px 9px;border-radius:20px;border:1px solid;line-height:1.4}
+.b-blue{color:var(--accent);background:var(--blue-bg);border-color:var(--blue-br)}
+.b-green{color:var(--green);background:var(--green-bg);border-color:var(--green-br)}
+.b-amber{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-br)}
+.b-red{color:var(--red);background:var(--red-bg);border-color:var(--red-br)}
+.b-teal{color:var(--teal);background:rgba(57,197,207,.10);border-color:rgba(57,197,207,.35)}
+.b-purple{color:var(--purple);background:rgba(188,140,255,.10);border-color:rgba(188,140,255,.35)}
+.b-orange{color:var(--orange);background:rgba(219,109,40,.10);border-color:rgba(219,109,40,.35)}
+.b-indigo{color:var(--indigo);background:rgba(124,131,255,.10);border-color:rgba(124,131,255,.35)}
+.b-pink{color:var(--pink);background:rgba(247,120,186,.10);border-color:rgba(247,120,186,.35)}
+
+.card-body-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.card.open .card-body-wrap{grid-template-rows:1fr}
+.card-body-inner{overflow:hidden;min-height:0}
+.card-body{padding:2px 17px 18px;border-top:1px solid var(--border)}
+
+/* coloured blocks inside fiche */
+.blk{border-radius:var(--radius-s);padding:13px 15px 13px 15px;margin-top:13px;border:1px solid;position:relative}
+.blk-label{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:7px}
+.blk p{margin:0}
+.blk ul{margin:4px 0 0;padding-left:19px}
+.blk li{margin:4px 0}
+.blk.jury{background:var(--green-bg);border-color:var(--green-br)}
+.blk.jury .blk-label{color:var(--green)}
+.blk.jury .quote{font-size:14.5px;line-height:1.65;font-style:italic;color:var(--txt);border-left:3px solid var(--green);padding-left:13px}
+.blk.jury .quote.multi{margin-top:9px}
+.blk.must{background:var(--blue-bg);border-color:var(--blue-br)}
+.blk.must .blk-label{color:var(--accent)}
+.blk.err{background:var(--red-bg);border-color:var(--red-br)}
+.blk.err .blk-label{color:var(--red)}
+.blk.tip{background:var(--amber-bg);border-color:var(--amber-br)}
+.blk.tip .blk-label{color:var(--amber)}
+.extra{margin-top:14px}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin-top:13px;font-size:13.2px;border:1px solid var(--border);border-radius:var(--radius-s);overflow:hidden}
+.tbl th{background:var(--panel-2);text-align:left;font-weight:600;color:var(--txt);padding:9px 11px;border-bottom:1px solid var(--border);font-size:12px}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--muted)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td strong{color:var(--txt);font-weight:600}
+.tbl .ok{color:var(--green)} .tbl .no{color:var(--red)}
+
+/* code */
+pre.code{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-s);padding:13px 15px;margin-top:13px;overflow-x:auto;font-family:var(--mono);font-size:12.6px;line-height:1.6;color:var(--txt)}
+[data-theme="light"] pre.code{background:var(--panel-2)}
+pre.code .cm{color:var(--muted-2)} pre.code .kw{color:var(--purple)} pre.code .fn{color:var(--accent)} pre.code .st{color:var(--green)} pre.code .nb{color:var(--amber)}
+code.inl{font-family:var(--mono);font-size:12.6px;background:var(--panel-2);padding:1.5px 6px;border-radius:5px;color:var(--txt);border:1px solid var(--border)}
+
+/* timeline */
+.timeline{margin-top:14px;display:flex;flex-direction:column;gap:0}
+.tl-step{display:flex;gap:13px;position:relative;padding-bottom:14px}
+.tl-step:last-child{padding-bottom:0}
+.tl-dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--panel-2);border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:700;font-family:var(--display);z-index:1}
+.tl-step:not(:last-child)::before{content:"";position:absolute;left:12.5px;top:26px;bottom:0;width:1.5px;background:var(--border)}
+.tl-body{padding-top:2px}
+.tl-body strong{display:block;font-size:13.5px;color:var(--txt);font-weight:600}
+.tl-body span{font-size:13px;color:var(--muted)}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:13px;font-size:12.5px}
+.flow .node{background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-weight:600;color:var(--txt)}
+.flow .arr{color:var(--accent);font-weight:700}
+.flow .node.e{border-color:var(--amber-br);color:var(--amber);background:var(--amber-bg)}
+.flow .node.i{border-color:var(--blue-br);color:var(--accent);background:var(--blue-bg)}
+
+.kbd{font-family:var(--mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--txt)}
+.muted{color:var(--muted)} .nowrap{white-space:nowrap}
+.fml{font-family:var(--mono);font-size:13px;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin-top:11px;display:inline-block;color:var(--txt)}
+
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty svg{margin-bottom:12px;color:var(--muted-2)}
+
+footer{max-width:1280px;margin:10px auto 40px;padding:18px 22px;color:var(--muted-2);font-size:12px;border-top:1px solid var(--border);line-height:1.6}
+
+@media (max-width:880px){
+  .layout{grid-template-columns:1fr;padding:16px}
+  .sidebar{position:static;display:none}
+  .sidebar.mobile-open{display:block;margin-bottom:18px}
+  .brand .sub{display:none}
+  .search-wrap{width:auto;flex:1}
+  .mob-side-toggle{display:inline-flex !important}
+}
+.mob-side-toggle{display:none;align-items:center;gap:7px;margin-bottom:14px;background:var(--panel);border:1px solid var(--border);color:var(--txt);padding:9px 13px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;font-family:var(--sans)}
+@media (min-width:881px){.mob-side-toggle{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <div class="logo">SI</div>
+      <div>
+        <h1>Coach TP SII — Oral 4 h</h1>
+        <div class="sub">Banque PT · ENS Paris-Saclay · fiche de performance orale</div>
+      </div>
+    </div>
+    <div class="head-spacer"></div>
+    <div class="search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search" type="text" placeholder="Rechercher une fiche…" autocomplete="off">
+    </div>
+    <button class="theme-btn" id="themeBtn" title="Basculer le thème" aria-label="Basculer le thème">
+      <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    </button>
+  </div>
+  <div class="tabs-scroll"><div class="tabs" id="tabs"></div></div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content" id="content"></main>
+</div>
+
+<footer id="footer"></footer>
+
+<script>
+/* =========================================================================
+   DATA — chaque fiche : { id, title, badge:[label,classe],
+   jury (string|array), must[], errors[], tip, extra(html) }
+   ========================================================================= */
+const B={ana:['Analyse','b-blue'],cin:['Cinématique','b-teal'],ener:['Énergie','b-amber'],
+  slci:['SLCI','b-green'],info:['Python','b-purple'],fab:['Fabrication','b-orange'],
+  meth:['Méthode','b-pink'],sys:['Système','b-indigo'],capt:['Capteur','b-blue'],
+  meca:['Mécanisme','b-teal'],jury:['Jury','b-pink']};
+
+const DATA=[
+/* ===================================================================== */
+/* TAB 1 — MÉTHODE & JURY                                                 */
+/* ===================================================================== */
+{key:'meth',icon:'🎯',name:'Méthode & Jury',
+ intro:"Tirage au sort d'un système, 4 h en autonomie, deux examinateurs au ton neutre. La note se joue moins sur le savoir que sur la <strong>méthode, la rigueur et la restitution</strong>. Cet onglet condense le rapport de jury 2025 en réflexes concrets.",
+ sections:[
+ {id:'deroule',title:'Le déroulé de l’épreuve',fiches:[
+  {id:'format',title:'Format : 4 h, tirage au sort, deux examinateurs',badge:B.jury,
+   jury:"Je n'ai rien à réciter au jury ici — mais je dois savoir ce qui m'attend.",
+   must:["4 h sur une demi-journée. 8 jurys en parallèle, <strong>binôme de 2 examinateurs</strong> pour 6 candidats : ils passent à intervalles réguliers, jamais en continu.",
+     "On <strong>tire au sort un support</strong> (≈ 56 systèmes instrumentés). On avance <strong>en autonomie</strong> : on n'appelle le jury que pour un vrai problème technique, pas à chaque question.",
+     "Le brouillon papier n'est <u>pas</u> ramassé : <strong>seul ce qu'on présente à l'oral est évalué</strong>. Ce qui est écrit mais jamais montré = 0 point.",
+     "Calculatrice <strong>autorisée et indispensable</strong>. Tableur disponible et <strong>encouragé</strong> pour calculs/courbes. Téléphone interdit (même comme montre). Pas d'internet, pas de doc perso."],
+   errors:["Croire que c'est « juste de l'oral » : il faut <strong>écrire, schématiser, croquer</strong> en couleur.",
+     "Attendre le jury bloqué sur une question au lieu d'avancer.",
+     "Se présenter sans matériel — chaque session, des candidats arrivent les mains vides : faute éliminatoire de fait."],
+   tip:"Moyenne 2025 = <strong>10,24/20</strong>, écart-type 3,79, notes de 2 à 20. La dispersion est énorme : la méthode fait gagner 4–5 points faciles.",
+   extra:`<div class="blk tip"><div class="blk-label">🎒 À glisser dans le sac</div><ul>
+     <li>Crayon + stylo, <strong>feutres/crayons de couleur</strong> (schémas lisibles), <strong>règle graduée</strong>.</li>
+     <li>Calculatrice (les AN sont attendues).</li></ul></div>`},
+
+  {id:'cinq',title:'La trame en 5 parties (Partie 1 → 5)',badge:B.jury,
+   jury:"Avant de manipuler, je situe où je suis dans la trame : analyse → expérimentation → modélisation → recalage → critique.",
+   must:["Presque tous les sujets suivent <strong>5 parties</strong> de poids comparable. Le canevas est stable d'un système à l'autre.",
+     "Le fil rouge imposé par le jury : <strong>partir des performances attendues</strong> (CDC) puis les <strong>simuler / mesurer</strong> et conclure."],
+   extra:`<div class="timeline">
+     <div class="tl-step"><div class="tl-dot">1</div><div class="tl-body"><strong>Analyse du système</strong><span>Présentation, contexte d'usage, chaînes d'énergie & d'information, capteurs (fonctionnels / pédagogiques), exploitation des diagrammes SysML.</span></div></div>
+     <div class="tl-step"><div class="tl-dot">2</div><div class="tl-body"><strong>Expérimentation</strong><span>Protocole, choix des grandeurs et de l'échantillonnage, mesures, mise en forme tableur, première interprétation.</span></div></div>
+     <div class="tl-step"><div class="tl-dot">3</div><div class="tl-body"><strong>Modélisation</strong><span>Schéma cinématique / schéma-bloc, mise en équation (statique, cinématique, dynamique, MCC), justification des hypothèses.</span></div></div>
+     <div class="tl-step"><div class="tl-dot">4</div><div class="tl-body"><strong>Asservissement & analyse d'écarts</strong><span>Identification, correcteurs P/PI/PID, performances, comparaison réel ↔ modèle, remise en cause des hypothèses.</span></div></div>
+     <div class="tl-step"><div class="tl-dot">5</div><div class="tl-body"><strong>Informatique + Fabrication</strong><span>Python (algo de base à compléter), puis matériau / procédé / cotation GPS d'une pièce.</span></div></div></div>`,
+   errors:["Réciter une « leçon » sur le système si on l'a déjà vu en classe : le jury <strong>change le scénario</strong> et pénalise le par-cœur. Mémoriser un matériel n'est <u>pas</u> un avantage.",
+     "Sauter la lecture du sujet et rater des documents/données qui donnent la cohérence d'ensemble."]},
+
+  {id:'bareme',title:'La grille d’évaluation : où sont les points',badge:B.jury,
+   jury:"Chaque activité est notée 0→3 sur des compétences ; je vise à cocher toutes les compétences, pas à finir une seule partie parfaitement.",
+   must:["Note = <strong>Manipulations /15 + Synthèse /5</strong>. Chaque activité est notée de 0 à 3 (0 = non comprise, 3 = très bonne maîtrise).",
+     "Cinq familles de compétences, à poids comparables — il faut <strong>en toucher un maximum</strong> :"],
+   extra:`<table class="tbl"><thead><tr><th>Compétence</th><th>Ce que le jury coche</th></tr></thead><tbody>
+     <tr><td><strong>Analyser</strong></td><td>Imaginer l'usage du support ; identifier composants & grandeurs mesurables.</td></tr>
+     <tr><td><strong>Expérimenter</strong></td><td>Proposer une démarche ; réaliser et interpréter les mesures.</td></tr>
+     <tr><td><strong>Modéliser</strong></td><td>Proposer un modèle ; mener les calculs et les analyser.</td></tr>
+     <tr><td><strong>Recaler / identifier</strong></td><td>Identifier des paramètres, conclure sur une performance, <strong>remettre en cause les hypothèses</strong>.</td></tr>
+     <tr><td><strong>Communiquer</strong> <span class="muted">(transversal)</span></td><td>Vocabulaire précis, schémas/graphes adéquats, bon sens pratique.</td></tr></tbody></table>
+     <div class="blk tip"><div class="blk-label">💡 Stratégie de note</div><p>Une compétence couverte sur 3 parties vaut bien plus qu'une partie finie à la perfection. <strong>Avance large, coche partout, conclus à chaque étape.</strong></p></div>`,
+   errors:["Tout miser sur une seule question difficile en fin d'épreuve : la grille récompense la <strong>couverture</strong>."]},
+ ]},
+ {id:'points',title:'Gagner (et ne pas perdre) des points',fiches:[
+  {id:'recompense',title:'Ce que le jury récompense explicitement',badge:B.jury,
+   jury:"Voici le système réel : il sert à [usage]. Je commence par le situer, puis j'isole le sous-système concerné par la question.",
+   must:["<strong>Particulariser</strong> au système réel (pas un schéma générique récité) : montrer du doigt les composants sur la maquette.",
+     "Manipuler en sécurité, avec <strong>esprit d'initiative et sens pratique</strong> ; exposer spontanément le protocole et le choix des grandeurs.",
+     "Poser les <strong>hypothèses</strong> avant tout modèle ; résoudre les maths rigoureusement.",
+     "Comparer réel ↔ modèle de façon <strong>quantitative</strong>, puis <strong>critiquer/recaler</strong>.",
+     "Choisir l'outil adapté : <strong>tableur</strong> > Python mal maîtrisé ; captures d'écran propres et nommées."],
+   tip:"Le jury adore la phrase « j'observe un écart de X %, je l'attribue à [frottements secs / jeu / non-linéarité non modélisée], donc je recale le paramètre Y ». C'est la compétence la mieux payée et la plus rare."},
+
+  {id:'pieges',title:'Les pièges qui coûtent cher (rapport 2025)',badge:B.jury,
+   jury:"Je qualifie l'énergie en sortie de réseau : tension alternative sinusoïdale 230 V / 50 Hz, monophasée — avant de parler du hacheur.",
+   errors:["<strong>Chaîne d'énergie réduite à « EDF → Hacheur → MCC »</strong> : il faut détailler la mise en forme (transfo → redresseur pont de diodes → filtre capacitif → hacheur). Beaucoup hésitent même à qualifier l'énergie EDF.",
+     "Chaînes décrites avec du <strong>vocabulaire générique appris par cœur</strong>, sans lien au système réel ni aux composants visibles.",
+     "<strong>V = Rω sortie comme une formule magique</strong> sans hypothèse (roulement sans glissement) ni paramétrage.",
+     "Statique/dynamique bâclées : <strong>isolement non précisé, BAME absent</strong>, « couple = effort × bras », « P = F × v » → équations non homogènes.",
+     "Schéma-bloc d'asservissement <strong>sans comparateur ni boucle de retour</strong> (correcteur juste posé en série) → preuve qu'on n'a pas compris le principe.",
+     "Maths pré-bac qui coincent : trigo, second degré, somme de vecteurs traitée comme somme de normes.",
+     "Comparaison réel/modèle <strong>seulement qualitative</strong>, écarts visibles passés sous silence.",
+     "Python commenté <strong>ligne par ligne</strong> sans recul ; algos de base (intégration, recherche de zéro) confondus."],
+   tip:"Lire le questionnement <strong>en entier</strong> : de plus en plus de candidats ratent des sous-questions ou répondent à côté en lisant trop vite. Idem pour les protocoles."},
+
+  {id:'temps',title:'Gestion du temps',badge:B.jury,
+   jury:"Je note ce résultat, je le capture proprement, et je passe — je reviendrai si le temps le permet.",
+   must:["<strong>Capitaliser au fil de l'eau</strong> : captures d'écran représentatives, fichiers <u>bien nommés et rangés</u>, résultats stockés. Le jury chronomètre la lenteur de synthèse.",
+     "Échantillonnage : ni trop grossier, ni des points écartés « au feeling ». Justifier le pas.",
+     "Ne pas se focaliser sur une seule question : <strong>5 parties en 4 h</strong> imposent du rythme."],
+   errors:["Chercher des fichiers mal rangés, hésiter, partir dans de longs discours → temps perdu pour traiter plus large.",
+     "Tenter en <strong>toute fin d'épreuve</strong> des questions non réfléchies « pour gratter des points » : déconseillé, souvent pénalisant."]},
+
+  {id:'synthese',title:'La synthèse orale (notée /5)',badge:B.jury,
+   jury:"En synthèse : voici la performance visée, la mesure obtenue, l'écart, son origine, et ma conclusion vis-à-vis du cahier des charges.",
+   must:["La restitution est notée à part : <strong>clarté, concision, vocabulaire précis, schémas normés et en couleur</strong>.",
+     "Structurer chaque exposé : <em>problématique → démarche → résultat chiffré → conclusion</em>.",
+     "Utiliser des schémas spontanément (gain de temps) — grands, en couleur, normés."],
+   errors:["Schémas monochromes minuscules, hors normes → échange laborieux.",
+     "Vocabulaire pauvre/imprécis : « une force », « un couple » sans préciser <strong>de quel solide sur quel solide</strong>."]},
+ ]},
+ {id:'demarrage',title:'Les 30 premières minutes',fiches:[
+  {id:'reflexes',title:'Réflexes d’ouverture (appropriation rapide)',badge:B.jury,
+   jury:"Je parcours d'abord tout le sujet et les diagrammes, j'observe et j'actionne le système, puis je démarre la Partie 1.",
+   must:["<strong>Parcourir le sujet en entier</strong> + tous les diagrammes SysML : repérer les données chiffrées (performances attendues) et la cohérence du fil.",
+     "<strong>Observer et manipuler le système réel</strong> tout de suite : ne pas se focaliser sur le logiciel de pilotage au détriment de la maquette.",
+     "Identifier l'<strong>exigence centrale</strong> (précision, rapidité, vitesse de pointe…) : c'est la boussole des 4 h.",
+     "Ouvrir le tableur et créer un fichier de résultats nommé proprement <u>dès la première mesure</u>."],
+   extra:`<div class="blk must"><div class="blk-label">🧭 Check-list Partie 1</div><ul>
+     <li>Usage + contexte en 3–4 phrases (qui simule l'environnement ?).</li>
+     <li>Chaîne d'énergie <em>détaillée</em> + chaîne d'information.</li>
+     <li>Chaque capteur : grandeur mesurée, nature signal (ana/num), fonctionnel ou pédagogique, localisé sur le réel.</li>
+     <li>Isolement propre dès qu'on parle d'efforts.</li></ul></div>`,
+   errors:["Se lancer dans une expérience avant d'avoir compris l'exigence à valider."]},
+ ]}]},
+
+/* ===================================================================== */
+/* TAB 2 — ANALYSE SYSTÈME                                                 */
+/* ===================================================================== */
+{key:'ana',icon:'🔍',name:'Analyse système',
+ intro:"La Partie 1 vaut autant que les autres et c'est là que le jury voit tout de suite le niveau. Présenter le réel, détailler <strong>vraiment</strong> les deux chaînes, et savoir disséquer chaque capteur (fonctionnel vs pédagogique) : trois réflexes payants.",
+ sections:[
+ {id:'present',title:'Présentation & isolement',fiches:[
+  {id:'present4',title:'Présenter le système en 4 phrases',badge:B.ana,
+   jury:["Ce système réalise [fonction] dans le contexte de [secteur].","La maquette de TP est un système réel <strong>didactisé et instrumenté</strong> : on lui a ajouté des capteurs pédagogiques et une liaison PC.","Sa particularité technologique remarquable est [ex : la croix de Malte / le sous-actionnement / le quadrilatère articulé].","L'exigence centrale du cahier des charges est [précision ± / vitesse / rapidité]."],
+   must:["4 phrases, pas un monologue récité : usage, contexte, particularité, exigence.",
+     "Toujours distinguer le <strong>système industriel réel</strong> et la <strong>maquette didactisée</strong> (ce qui est ajouté pour la pédagogie)."],
+   errors:["Réciter un discours préparé trop long et incomplet → le jury reprend les questions, on perd du temps."],
+   tip:"Garde sous le coude la formule « particularité signature » : c'est l'équivalent de la croix de Malte pour l'indexage. Le jury attend qu'on nomme ce qui rend CE système intéressant."},
+
+  {id:'isolement',title:'Isoler un système (la démarche)',badge:B.ana,
+   jury:"J'isole [le solide/sous-ensemble], je fais le bilan des actions mécaniques extérieures, puis j'applique le PFS/PFD.",
+   must:["L'isolement = <strong>identifier les blocs et les flux entrants/sortants</strong>. C'est devenu rare en autonomie → c'est différenciant.",
+     "Démarche systématique : <em>1) je choisis l'isolé · 2) BAME (bilan des actions mécaniques extérieures) · 3) je nomme chaque action (solide i → solide j) · 4) théorème</em>."],
+   errors:["Appliquer le PFS sans préciser l'isolé ni faire le BAME → résultats faux.",
+     "Parler « d'une force / d'un couple » sans dire <strong>de quel solide sur quel solide</strong> ni en quel point."],
+   tip:"Dis toujours « action de 2 sur 1 au point A » et écris-la <span class=fml>{ T(2→1) } = { R(2→1), M_A(2→1) }</span>. Le vocabulaire torseur rassure le jury."}, 
+
+  {id:'sysml',title:'Exploiter les diagrammes SysML',badge:B.ana,
+   jury:"D'après le diagramme d'exigences, la performance visée est [valeur] ; je vais la confronter à la mesure.",
+   must:["Les SysML contiennent souvent les <strong>valeurs chiffrées</strong> des performances attendues : les rater = rater le fil du sujet.",
+     "Diagramme d'exigences (req) → CDC ; bdd/ibd → structure et flux ; diagramme d'états → cycle de commande."],
+   errors:["Ne pas s'appuyer sur les SysML pour étayer son propos.",
+     "Lire les diagrammes sans aller chercher les données numériques cachées dedans."]},
+ ]},
+ {id:'chaine-info',title:'Chaîne d’information',fiches:[
+  {id:'ati',title:'Acquérir → Traiter → Communiquer',badge:B.ana,
+   jury:"La chaîne d'information acquiert les grandeurs par les capteurs, les traite dans la carte/microcontrôleur, et restitue vers l'IHM.",
+   must:["Trois maillons : <strong>Acquérir</strong> (capteurs) → <strong>Traiter</strong> (µC / carte) → <strong>Communiquer/Restituer</strong> (IHM, voyants, réseau).",
+     "Pour chaque capteur, savoir donner les 4 infos : grandeur physique, nature du signal (analogique/numérique), rôle (fonctionnel/pédagogique), <strong>localisation sur le réel</strong>."],
+   extra:`<div class="flow"><span class="node i">Capteurs</span><span class="arr">→</span><span class="node i">Carte / µC</span><span class="arr">→</span><span class="node i">Réseau / IHM</span></div>`,
+   errors:["Décrire la chaîne avec du vocabulaire générique sans localiser sur la maquette."]},
+
+  {id:'fct-pedago',title:'Capteur fonctionnel vs pédagogique',badge:B.capt,
+   jury:"Ce capteur est <strong>fonctionnel</strong> : il est indispensable à l'asservissement. Celui-là est <strong>pédagogique</strong> : ajouté pour visualiser une grandeur, absent du système industriel.",
+   must:["<strong>Fonctionnel</strong> = nécessaire au fonctionnement réel (ex : codeur du bouclage en position).",
+     "<strong>Pédagogique</strong> = ajouté sur la maquette pour mesurer/illustrer (jauge d'effort, règle magnétique, tachy).",
+     "Question quasi systématique : « lesquels sont fonctionnels, lesquels pédagogiques ? »"],
+   errors:["Confondre les deux. Piège classique : la mesure de position est possible par plusieurs capteurs, mais <strong>seul le codeur moteur réalise le bouclage SLCI</strong> ; les autres (règle, optique) sont pédagogiques."]},
+
+  {id:'codeur',title:'Codeur incrémental',badge:B.capt,
+   jury:"Le codeur incrémental compte des impulsions sur deux voies A et B en quadrature : le comptage donne la position, l'ordre des fronts A/B donne le sens. Mesure relative → prise d'origine obligatoire.",
+   must:["Disque à fentes + LED/photodétecteurs → 2 voies <strong>A et B déphasées de 90°</strong> ; voie Z = 1 top/tour (référence).",
+     "Position <u>relative</u> (compte de fronts) → <strong>prise d'origine (homing)</strong> au démarrage, souvent via un capteur TOR/inductif en butée.",
+     "Comptage : ×1 (fronts montants de A), ×2 (tous les fronts de A), ×4 (fronts de A <em>et</em> B) → résolution multipliée par 2 ou 4."],
+   extra:`<div class="fml">Résolution angulaire&nbsp;: Δθ = 360° / (N · k) &nbsp;&nbsp;(N traits/tour, k = 1/2/4)</div>`,
+   errors:["Oublier que c'est relatif → ne pas mentionner la prise d'origine.",
+     "Confondre avec un codeur <strong>absolu</strong> (qui garde la position après coupure)."],
+   tip:"Perte d'info à la coupure ⇒ certains systèmes ajoutent un détecteur TOR (ILS + aimant) pour le recalage."},
+
+  {id:'jauge',title:'Jauge de contrainte & pont de Wheatstone',badge:B.capt,
+   jury:"La jauge collée sur un corps d'épreuve voit sa résistance varier avec la déformation ; un pont de Wheatstone convertit cette micro-variation ΔR en tension proportionnelle à l'effort.",
+   must:["Mesure un <strong>effort / un couple</strong> (corps déformable). Signal <strong>analogique</strong>.",
+     "Pont de Wheatstone à <strong>4 jauges actives</strong> : compense la dérive thermique et <strong>quadruple la sensibilité</strong>.",
+     "Très souvent <strong>pédagogique</strong> (mesure de force ajoutée)."],
+   errors:["Dire « capteur de force » sans expliquer le principe ΔR → tension.",
+     "Oublier le rôle thermique du montage en pont."]},
+
+  {id:'potar',title:'Potentiomètre',badge:B.capt,
+   jury:"Le potentiomètre donne une tension proportionnelle à la position : c'est une mesure <strong>absolue</strong> mais peu précise, souvent pédagogique ou de secours.",
+   must:["Curseur résistif → tension ∝ position (linéaire ou angulaire). <strong>Analogique</strong>.",
+     "Mesure <strong>absolue</strong> : ne perd pas la position à la coupure (complément du codeur).",
+     "Gain à identifier expérimentalement : tracer U = f(θ), la pente donne le gain (ex : ≈ 15 mV/°)."],
+   errors:["Le présenter comme précis : faible résolution, usure de la piste.",
+     "Oublier qu'il peut être monté sur une roue démultipliée pour rester dans sa plage (½ tour) sur toute la course."]},
+
+  {id:'tor',title:'Capteurs TOR : inductif, ILS, fin de course',badge:B.capt,
+   jury:"Ces capteurs Tout-Ou-Rien détectent une présence ou une fin de course : ils servent à la sécurité et à la prise d'origine, pas à la mesure continue.",
+   must:["<strong>Inductif</strong> : bobine HF, une cible métallique modifie l'inductance → commutation, <u>sans contact</u> (détecte les métaux).",
+     "<strong>ILS</strong> (interrupteur à lames souples) + aimant : détection magnétique simple.",
+     "<strong>Fin de course mécanique</strong> ≠ <strong>butée mécanique</strong> : le premier est un capteur, la seconde est un arrêt physique.",
+     "Rôle : sécurité (arrêt en butée) + <strong>prise d'origine</strong> du codeur incrémental."],
+   errors:["Confondre capteur de fin de course et butée mécanique.",
+     "Confondre inductif (métaux) et capacitif (tous matériaux, plastiques inclus)."]},
+
+  {id:'inertiel',title:'Tachymètre · accéléromètre · gyromètre',badge:B.capt,
+   jury:"La génératrice tachymétrique délivre une tension proportionnelle à la vitesse de rotation ; l'accéléromètre mesure l'inclinaison via la gravité ; le gyromètre la vitesse angulaire.",
+   must:["<strong>Tachy</strong> : dynamo, U ∝ ω. Analogique. Boucle interne de vitesse.",
+     "<strong>Accéléromètre MEMS</strong> : donne un angle <u>absolu</u> via g, sans dérive mais <strong>bruité</strong> et sensible aux accélérations parasites.",
+     "<strong>Gyromètre MEMS</strong> (effet Coriolis) : vitesse angulaire, bonne dynamique mais <strong>dérive</strong> à l'intégration (biais).",
+     "Les deux se combinent par <strong>filtre complémentaire</strong> (passe-haut sur le gyro + passe-bas sur l'accéléro) ou filtre de Kalman."],
+   errors:["Croire que l'accéléromètre seul donne un angle propre (trop bruité) ou le gyro seul (dérive).",
+     "Oublier la nécessité du filtrage avant usage dans un asservissement."]},
+
+  {id:'reseaux',title:'Réseaux : I²C, CAN, SPI, USB, série',badge:B.ana,
+   jury:"Les capteurs communiquent ici par [bus] ; je précise le type car le jury attend qu'on ne récite pas une liste générique.",
+   must:["<strong>I²C</strong> : 2 fils, courte distance, plusieurs capteurs adressés (intra-carte).",
+     "<strong>Bus CAN</strong> : robuste, multi-nœuds, automobile/industriel (ex : RC4).",
+     "<strong>SPI</strong> : rapide, maître/esclave (ex : gyromètre numérique).",
+     "<strong>USB / liaison série</strong> : vers le PC d'exploitation (cas le plus fréquent en TP).",
+     "Beaucoup de maquettes <strong>n'ont pas de bus de terrain</strong> : liaison série directe carte ↔ PC. Le dire est valorisé."],
+   errors:["Citer I²C/CAN « par réflexe » alors que le système n'a qu'une liaison série USB."]},
+ ]},
+ {id:'chaine-ener',title:'Chaîne d’énergie',fiches:[
+  {id:'adcta',title:'Alimenter → Distribuer → Convertir → Transmettre → Agir',badge:B.ener,
+   jury:"La chaîne d'énergie alimente, distribue, convertit l'énergie électrique en mécanique par le moteur, la transmet par les réducteurs, et l'effecteur agit.",
+   must:["5 maillons à nommer dans l'ordre, avec le <strong>composant réel</strong> pour chacun.",
+     "Préactionneur = ce qui module l'énergie (hacheur/variateur) ; actionneur = le moteur ; transmetteurs = réducteur, poulie-courroie, vis-écrou…"],
+   extra:`<div class="flow"><span class="node e">Secteur 230 V</span><span class="arr">→</span><span class="node e">Mise en forme</span><span class="arr">→</span><span class="node e">Hacheur</span><span class="arr">→</span><span class="node e">MCC</span><span class="arr">→</span><span class="node e">Réducteur</span><span class="arr">→</span><span class="node e">Effecteur</span></div>`,
+   errors:["Sauter les transmetteurs ou les nommer de façon générique sans pointer la pièce."]},
+
+  {id:'mise-forme',title:'Qualifier l’EDF & détailler la mise en forme',badge:B.ener,
+   jury:"En sortie de réseau, l'énergie est électrique, <strong>alternative sinusoïdale, 230 V / 50 Hz, monophasée</strong>. Elle est mise en forme par un transformateur, un redresseur à pont de diodes, puis un filtre capacitif, avant le hacheur.",
+   must:["<strong>LE piège du rapport 2025</strong> : ne pas résumer à « EDF → Hacheur → MCC ».",
+     "Mise en forme complète : <strong>Transformateur</strong> (abaisse la tension) → <strong>Redresseur (pont de Graetz, 4 diodes)</strong> → <strong>Filtre (condensateur)</strong> → bus continu → <strong>Hacheur (PWM)</strong>.",
+     "Savoir qualifier chaque grandeur : sinusoïdal puis redressé double alternance puis lissé continu."],
+   extra:`<div class="flow"><span class="node">230 V AC sinus</span><span class="arr">→</span><span class="node">Transfo</span><span class="arr">→</span><span class="node">Pont de diodes</span><span class="arr">→</span><span class="node">Filtre C</span><span class="arr">→</span><span class="node">U_DC</span><span class="arr">→</span><span class="node">Hacheur PWM</span></div>
+   <div class="fml">U_moy redressée (mono) ≈ 0,9 · U_eff &nbsp;;&nbsp; après filtre : U_DC ≈ constante</div>`,
+   errors:["Hésiter à dire « alternatif sinusoïdal » pour l'EDF (faute la plus fréquente du rapport).",
+     "Réduire le hacheur à « il module l'énergie » sans dire qu'il fixe la tension moyenne via le rapport cyclique."]},
+ ]}]},
+
+/* ===================================================================== */
+/* TAB 3 — CINÉMATIQUE & MÉCANISMES                                        */
+/* ===================================================================== */
+{key:'cin',icon:'⚙️',name:'Cinématique & Mécanismes',
+ intro:"Le jury cible la rigueur : pas de V = Rω sans hypothèse, pas de loi entrée-sortie sans fermeture géométrique. Et chaque système a son transmetteur « signature » à savoir expliquer en 30 secondes.",
+ sections:[
+ {id:'modcin',title:'Modélisation cinématique',fiches:[
+  {id:'schemacin',title:'Schéma cinématique (méthode)',badge:B.cin,
+   jury:"Je construis le graphe des liaisons solide par solide, je choisis le paramétrage, puis je trace le schéma normé en couleur.",
+   must:["Démarche : <em>classes d'équivalence → graphe des liaisons → schéma normé → paramétrage</em>.",
+     "Repérer chaque solide (0 = bâti) et nommer chaque liaison (pivot, glissière, ponctuelle, rotule…).",
+     "Le schéma cinématique de certains systèmes (croix de Malte, 4 barres) est <strong>LA difficulté</strong> notée — le soigner."],
+   errors:["Schéma minuscule, monochrome, hors normes → échange laborieux avec le jury.",
+     "Oublier de paramétrer (angles, longueurs) avant d'écrire une loi E-S."],
+   tip:"Garde le réflexe couleur : un solide = une couleur. Le jury le remarque."},
+
+  {id:'vromega',title:'V = R·ω : la « formule magique »',badge:B.cin,
+   jury:"Sous l'hypothèse de roulement sans glissement au point de contact, la vitesse de glissement est nulle, ce qui donne V = R·ω entre les deux solides.",
+   must:["<strong>V = Rω n'est pas magique</strong> : elle découle d'un paramétrage + une hypothèse (RSG) ou d'une composition de mouvements.",
+     "Toujours préciser : la vitesse <u>de quel point, de quel solide, par rapport à quel repère</u>.",
+     "Raisonner <strong>vectoriellement</strong> (champ des vitesses, composition) puis projeter."],
+   errors:["Sortir V = Rω comme une recette → faute explicitement épinglée par le jury.",
+     "Parler de « la vitesse d'un point » sans préciser solide/référentiel.",
+     "Transformer une somme de vecteurs en somme de normes."]},
+
+  {id:'hyper',title:'Hyperstatisme',badge:B.cin,
+   jury:"Je construis le graphe des liaisons, je compte les inconnues et les équations, et j'en déduis le degré d'hyperstatisme h.",
+   must:["Formule mobilités : <span class=fml>h = m − (6n − E_s)</span> ou en statique <span class=fml>h = I_s − (E_s − m)</span>.",
+     "Modéliser chaque <strong>galet</strong> d'une glissière par une liaison ponctuelle ou linéaire-annulaire selon le montage.",
+     "Conclure : un h > 0 impose des contraintes de montage → justifie un <strong>joint élastique</strong>, un réglage par excentrique, des cales pentues."],
+   extra:`<div class="blk tip"><div class="blk-label">Exemple Delta (imprimante)</div><p class="fml">I_s = 3·5 + 12·3 = 51 ; m = 3 + 6 = 9 ; h = 51 − (36 − 9) = <strong>9</strong></p></div>`,
+   errors:["Balancer un chiffre sans inventorier les liaisons ni conclure sur l'utilité (réglages, joint).",
+     "Oublier les <strong>mobilités internes</strong> (rotation propre des barreaux/bielles)."]},
+
+  {id:'loies',title:'Loi entrée-sortie & fermeture géométrique',badge:B.cin,
+   jury:"J'écris la fermeture géométrique de la boucle, je projette sur deux axes, puis je résous — analytiquement si possible, sinon numériquement par dichotomie.",
+   must:["Fermeture vectorielle de la chaîne : <span class=fml>OA + AB + BC + CO = 0</span> → projeter sur x et y.",
+     "Pour un quadrilatère articulé (4 barres), la loi θ_sortie = f(θ_entrée) <strong>n'a pas de forme analytique simple</strong> → résolution numérique.",
+     "La loi <strong>inverse</strong> (sortie → entrée) est souvent celle demandée pour la programmation."],
+   errors:["Vouloir une solution analytique là où il faut une dichotomie.",
+     "Oublier de dériver la loi E-S pour passer aux vitesses (rapport instantané variable)."]},
+ ]},
+ {id:'transm',title:'Transmetteurs',fiches:[
+  {id:'visecrou',title:'Vis-écrou / vis à billes',badge:B.meca,
+   jury:"La vis-écrou transforme la rotation en translation : un tour de vis = un pas. Selon l'angle d'hélice comparé au cône de frottement, le système est réversible ou irréversible.",
+   must:["<span class=fml>v = (p / 2π) · ω_moteur / i</span> (p = pas, i = réduction amont).",
+     "<strong>Vis à billes</strong> : rendement élevé, jeu réduit, plutôt réversible. <strong>Vis-écrou trapézoïdale</strong> : frottements, souvent <u>irréversible</u> (maintien en position sans frein).",
+     "Irréversibilité ⇒ avantage pour un axe vertical (la charge ne redescend pas seule)."],
+   errors:["Affirmer la réversibilité sans parler de l'<strong>angle d'hélice vs cône de frottement</strong>.",
+     "Oublier que sur un axe vertical, le poids = perturbation constante → intégrateur nécessaire."]},
+
+  {id:'poulie',title:'Poulie-courroie crantée',badge:B.meca,
+   jury:"La courroie crantée transmet sans glissement : le rapport est fixé par le nombre de dents en prise, et v = ω·R_primitif.",
+   must:["<strong>Crantée</strong> ≠ plate : pas de glissement, rapport précis par les dents.",
+     "Montage <strong>poulie mobile / 2 brins</strong> (Slider) : le chariot va 2× plus vite et 2× plus loin que le rail → <span class=fml>x_chariot = 2·x_rail</span>.",
+     "Transforme rotation → translation : v = ω·R_primitif."],
+   errors:["Oublier l'effet ×2 du montage poulie mobile (composition des mouvements).",
+     "Confondre rayon primitif et rayon extérieur de la poulie."]},
+
+  {id:'trainepi',title:'Train épicycloïdal',badge:B.meca,
+   jury:"Le train épicycloïdal offre un fort rapport de réduction, la coaxialité entrée/sortie et la compacité ; le rapport se calcule par la formule de Willis.",
+   must:["Engrenages planétaires : compacité, <strong>coaxialité</strong> entrée/sortie, bon rendement, fort rapport (1/16 à 1/1296 selon les étages).",
+     "Rapport par <strong>formule de Willis</strong> ; relations entre rayons et nombres de dents Z à savoir établir.",
+     "Souvent associé à un <strong>joint d'accouplement élastique</strong> qui réduit l'hyperstatisme et absorbe les désalignements."],
+   errors:["Donner le rapport sans savoir le justifier par Willis.",
+     "Attention aux docs qui donnent le rapport de transmission (ex : 64) là où on attend la réduction (1/64)."]},
+
+  {id:'malte',title:'Croix de Malte (indexage)',badge:B.meca,
+   jury:"La croix de Malte transforme une rotation continue du moteur en rotation <strong>intermittente</strong> du plateau : phase d'entraînement de 360°/n, puis phase de blocage géométrique positif, sans actionneur de maintien.",
+   must:["Pas angulaire de sortie <span class=fml>Δθ₂ = 360°/n</span> ; rapport cyclique <span class=fml>τ = (n−2)/(2n)</span> (25 % pour n = 4).",
+     "<strong>Entrée sans choc</strong> : le doigt entre tangentiellement → <span class=fml>r = a·sin(π/n)</span> (vitesse relative normale nulle).",
+     "<strong>Verrouillage positif</strong> : un arc de rayon (a−r) du disque menant épouse le bord de l'encoche → encastrement temporaire sans énergie.",
+     "Vitesse de sortie nulle à l'entrée/sortie, max au milieu → à-coups (jerk) : inconvénient vs cames d'indexage."],
+   errors:["Dire que le moteur impose la vitesse de sortie : c'est la <strong>géométrie</strong> qui l'impose.",
+     "Oublier la condition de tangentialité r = a·sin(π/n) (entrée sans choc)."],
+   tip:"C'est LE mécanisme « signature » d'Indexa. Savoir tracer son schéma cinématique = la difficulté notée n°1 du sujet."},
+
+  {id:'4barres',title:'Quadrilatère articulé / bielle-manivelle',badge:B.meca,
+   jury:"Le mécanisme à 4 barres transforme la rotation continue de la manivelle en rotation/translation alternée, avec une vitesse de sortie qui s'annule aux points morts.",
+   must:["4 liaisons pivot d'axes parallèles → loi E-S <strong>non linéaire</strong>, vitesse variable pour une vitesse moteur constante.",
+     "Aux points morts (0° et 90°), la vitesse de sortie s'annule → <strong>accostage doux</strong>, ménage le moteur (ouvre-portail, barrière).",
+     "Bielle-manivelle / excentrique-bielle = transforme rotation continue → translation alternative (berceur, agitation)."],
+   errors:["Vouloir une vitesse de sortie constante : la cinématique l'impose variable.",
+     "Oublier de citer les autres solutions rotation→translation alternée si demandé (croix de Malte, came)."]},
+
+  {id:'revers',title:'Réversibilité & arc-boutement',badge:B.meca,
+   jury:"Un mécanisme est réversible si la charge peut entraîner le moteur en sens inverse. L'arc-boutement apparaît quand le coefficient de frottement dépasse la limite géométrique tan(φ) : le système se bloque.",
+   must:["<strong>Réversible</strong> : la sortie peut entraîner l'entrée (train d'engrenages lubrifié, treuil).",
+     "<strong>Irréversible</strong> : vis sans fin, vis-écrou à fort frottement → maintien en position sans frein (sécurité).",
+     "<strong>Arc-boutement</strong> : effort trop excentré par rapport au guidage → réactions normales excessives → blocage si f > tan(φ). À citer sur cordeuse, bras BETA, barrière (réglage du rayon de manivelle R)."],
+   errors:["Affirmer une réversibilité sans l'angle d'hélice / le cône de frottement.",
+     "Confondre arc-boutement (blocage par frottement/géométrie) et simple frottement."]},
+ ]}]},
+
+/* ===================================================================== */
+/* TAB 4 — CHAÎNE D'ÉNERGIE & MCC                                          */
+/* ===================================================================== */
+{key:'ener',icon:'⚡',name:'Chaîne d’énergie & MCC',
+ intro:"Le moteur à courant continu est au cœur de presque tous les sujets. Détailler la mise en forme de l'énergie et maîtriser ses 4 équations (sans les confondre avec le bilan de puissance) rapporte beaucoup et corrige le piège n°1 du jury.",
+ sections:[
+ {id:'mef',title:'Mise en forme de l’énergie',fiches:[
+  {id:'continu',title:'Du 230 V au continu : transfo, redresseur, filtre',badge:B.ener,
+   jury:"Le réseau fournit du 230 V alternatif sinusoïdal 50 Hz. Un transformateur abaisse la tension, un pont de diodes la redresse en double alternance, un condensateur la lisse en une tension continue.",
+   must:["Chaîne complète à réciter : <strong>Transfo → Pont de Graetz (4 diodes) → Filtre C → U_DC</strong>.",
+     "Redressement double alternance : U_moy ≈ 0,9·U_eff ; le condensateur charge sur les pics, décharge entre.",
+     "Sur batterie embarquée (Hemomixer, drone) : la batterie tamponne en plus l'absence de secteur."],
+   errors:["Le piège n°1 du jury : qualifier mal l'EDF ou sauter le transfo/redresseur/filtre."]},
+
+  {id:'hacheur',title:'Hacheur, PWM & pont en H (4 quadrants)',badge:B.ener,
+   jury:"Le hacheur est le préactionneur : il module la tension moyenne du moteur par MLI (rapport cyclique α). Le pont en H permet les 4 quadrants : deux sens de rotation et le freinage.",
+   must:["<span class=fml>U_moy = α · U_DC</span> : α règle la <u>vitesse</u>, le signe règle le <u>sens</u>.",
+     "<strong>Pont en H</strong> = 4 interrupteurs (MOSFET/IGBT) commandés en PWM (≈ 10–50 kHz).",
+     "<strong>4 quadrants</strong> : accélérer (Q1/Q3), freiner/récupérer (Q2/Q4), tourner dans les 2 sens.",
+     "On modélise souvent le variateur par un <strong>gain pur</strong> (PWM à HF → ondulations négligeables)."],
+   errors:["Réduire le hacheur à « il module l'énergie ».",
+     "Confondre 2 quadrants (un sens + frein) et 4 quadrants (deux sens + frein)."]},
+ ]},
+ {id:'mcc',title:'Actionneur : MCC',fiches:[
+  {id:'eqmcc',title:'Les 4 équations du MCC',badge:B.ener,
+   jury:"Le MCC est régi par deux équations électriques et deux mécaniques : U = R·i + L·di/dt + e, e = Ke·ω, Cm = Kc·i, et J·dω/dt + f·ω = Cm − Cr.",
+   must:["Les 4 relations à connaître par cœur :"],
+   extra:`<div class="extra">
+     $$U = R\\,i + L\\,\\frac{di}{dt} + e \\qquad e = K_e\\,\\omega$$
+     $$C_m = K_c\\,i \\qquad J_{eq}\\,\\frac{d\\omega}{dt} + f\\,\\omega = C_m - C_r$$
+     </div>
+     <table class="tbl"><thead><tr><th>Terme</th><th>Sens physique</th></tr></thead><tbody>
+     <tr><td><strong>R, L</strong></td><td>Résistance et inductance d'induit (équation électrique).</td></tr>
+     <tr><td><strong>e = Ke·ω</strong></td><td>Force contre-électromotrice (couplage méca → élec).</td></tr>
+     <tr><td><strong>Cm = Kc·i</strong></td><td>Couple moteur (couplage élec → méca).</td></tr>
+     <tr><td><strong>Jeq, f, Cr</strong></td><td>Inertie ramenée, frottement visqueux, couple résistant.</td></tr></tbody></table>`,
+   errors:["Mélanger l'équation électrique et l'équation mécanique.",
+     "Oublier le couple résistant Cr (poids sur un axe vertical, frottement sec)."]},
+
+  {id:'kekc',title:'Constantes Ke, Kc & bilan de puissance',badge:B.ener,
+   jury:"En unités SI, Ke = Kc : si la mesure le confirme, les pertes électromagnétiques sont négligeables. Le bilan de puissance relie puissance électrique et puissance mécanique.",
+   must:["<span class=fml>K_e (V·s/rad) = K_c (N·m/A)</span> en USI si pertes négligées.",
+     "Identification : tracer e = f(ω) (pente Ke), Cm = f(i) (pente Kc).",
+     "Bilan : P_élec = U·i = pertes Joule (R·i²) + P_fcem (e·i = puissance convertie)."],
+   errors:["Appliquer « P = F·v » ou « C = F·d » sans isolement → équations non homogènes (piège jury).",
+     "Confondre couple et puissance dans le bilan."]},
+
+  {id:'nonlin',title:'Saturation, seuil & non-linéarités',badge:B.ener,
+   jury:"En relevant V∞ = f(consigne), j'observe deux non-linéarités : une tension de seuil due aux frottements secs (le système ne démarre pas en dessous) et une saturation à la tension max.",
+   must:["<strong>Seuil de démarrage</strong> = frottements secs (le chariot ne bouge pas en dessous d'une tension).",
+     "<strong>Saturation</strong> (CNA, intensité i_max) : au-delà, le modèle linéaire BF n'est plus valable, le système se comporte comme en boucle ouverte.",
+     "<strong>Jeu</strong> dans les engrenages plastique → hystérésis sur la courbe entrée/sortie (cheville NAO)."],
+   errors:["Modéliser tout en linéaire et passer sous silence les écarts visibles (faute jury).",
+     "Ne pas relier la non-linéarité au phénomène physique (frottement sec, butée, jeu)."]},
+ ]}]},
+
+/* ===================================================================== */
+/* TAB 5 — SLCI & ASSERVISSEMENT                                           */
+/* ===================================================================== */
+{key:'slci',icon:'📉',name:'SLCI & Asservissement',
+ intro:"Le schéma-bloc avec comparateur ET retour, l'identification propre, et le bon correcteur selon la perturbation : trois points où le jury voit immédiatement qui a compris le principe de l'asservissement et qui récite.",
+ sections:[
+ {id:'model',title:'Modélisation',fiches:[
+  {id:'bloc',title:'Construire le schéma-bloc d’un asservissement',badge:B.slci,
+   jury:"Je place un comparateur en entrée, le correcteur, l'actionneur, le système, et je <strong>referme la boucle</strong> par le capteur sur le comparateur : c'est ça, asservir.",
+   must:["Structure obligatoire : <strong>Consigne → (Σ comparateur) → Correcteur → Préactionneur → Actionneur → Système → Sortie</strong>, avec <strong>retour capteur sur le Σ</strong>.",
+     "Adapter la <strong>mesure</strong> (pas la consigne) pour obtenir un retour unitaire ⇒ la dynamique ne dépend pas du gain capteur (Control'X).",
+     "Position : ajouter un intégrateur 1/p en sortie de la vitesse (le bouclage en position vient du capteur de position)."],
+   errors:["<strong>Piège majeur du jury</strong> : poser le correcteur en série sans comparateur ni boucle de retour, ou le glisser dans le modèle de l'actionneur.",
+     "Mettre l'adaptateur de mesure <em>avant</em> le comparateur → le gain capteur influe alors sur la BO."]},
+
+  {id:'blocmcc',title:'Schéma-bloc du MCC',badge:B.slci,
+   jury:"Je passe les 4 équations du MCC dans le domaine de Laplace, je les relie en blocs, et j'en déduis la fonction de transfert vitesse Ω(p)/U(p).",
+   must:["Laplace des 4 équations → 2 boucles (électrique R,L et mécanique J,f) couplées par Ke et Kc.",
+     "FT vitesse = produit/somme des blocs ; FT position = FT vitesse · (1/p).",
+     "Tester le modèle sur l'IHM du système (Control'X, Maxpid)."],
+   errors:["Oublier la fcem e = Ke·ω comme retour interne dans le bloc moteur."]},
+
+  {id:'ordre1',title:'Simplification au 1er ordre (τe ≪ τm)',badge:B.slci,
+   jury:"La constante électrique τe = L/R (quelques ms) est négligeable devant la constante mécanique τm. On simplifie donc le MCC à un premier ordre mécanique.",
+   must:["<span class=fml>τe = L/R</span> (élec, ~ms) ≪ <span class=fml>τm = Jeq·R/(R·f + Kc·Ke)</span> (méca, 0,1 à plusieurs s).",
+     "Le courant s'établit quasi instantanément à l'échelle mécanique → ordre 1 en vitesse.",
+     "En position : ordre 1 vitesse + intégrateur ⇒ <strong>second ordre</strong> en boucle fermée."],
+   extra:`$$H_\\omega(p)=\\frac{\\Omega(p)}{U(p)}=\\frac{K_\\omega}{1+\\tau_m\\,p}\\qquad H_\\theta(p)=\\frac{K_\\omega}{p\\,(1+\\tau_m\\,p)}$$`,
+   errors:["Négliger τe pour l'amortissement <u>et</u> pour la stabilité : à fort gain, c'est précisément le déphasage HF de τe qui déstabilise (invisible sur le modèle ordre 1)."]},
+ ]},
+ {id:'ident',title:'Identification',fiches:[
+  {id:'ident1',title:'Identifier un 1er / 2nd ordre',badge:B.slci,
+   jury:"Sur la réponse à un échelon : le gain statique est la valeur finale rapportée à la consigne, la constante de temps est le temps pour atteindre 63 % de la valeur finale.",
+   must:["<strong>1er ordre</strong> : K = V∞/U₀ ; τ = temps à 63 % de V∞ (ou pente à l'origine).",
+     "<strong>2nd ordre</strong> : lire le <strong>dépassement D</strong> → ζ ; la <strong>pseudo-période Tp</strong> → ω₀ ; t₅% pour la rapidité.",
+     "Toujours <strong>comparer modèle ↔ mesure</strong> et chiffrer l'écart."],
+   errors:["Piège (Indexa) : si la <strong>tangente à l'origine est horizontale</strong>, on ne peut pas identifier ζ et ω₀ facilement → poser quand même l'hypothèse d'un 1er ordre pour avancer.",
+     "Comparaison qualitative seulement : passer sous silence des écarts visibles."]},
+
+  {id:'bode',title:'Tracer un Bode point par point',badge:B.slci,
+   jury:"Protocole : j'impose une entrée sinusoïdale, je fais varier la fréquence, et pour chaque point je relève le gain (amplitude sortie/entrée en dB) et le déphasage (retard Δt).",
+   must:["Pour chaque fréquence : <strong>gain = 20·log(A_sortie/A_entrée)</strong> en dB ; <strong>phase</strong> déduite du retard temporel Δt.",
+     "Signature 1er ordre : pente −20 dB/déc après ω = 1/τ ; déphasage −45° à ω = 1/τ.",
+     "Tracer suffisamment de points autour de la cassure."],
+   errors:["Échantillonnage en fréquence trop grossier → cassure invisible.",
+     "Oublier de convertir le retard en déphasage (φ = −ω·Δt)."]},
+ ]},
+ {id:'perf',title:'Performances & correcteurs',fiches:[
+  {id:'classe',title:'Classe, erreur statique & traînage',badge:B.slci,
+   jury:"L'erreur dépend de la classe de la FTBO et de la nature de l'entrée. Une perturbation de couple constant en amont de l'intégrateur crée une erreur statique qu'un intégrateur supprime.",
+   must:["<strong>Classe</strong> = nombre d'intégrateurs dans la FTBO. Classe 1 → erreur nulle à l'échelon de position, <strong>erreur de traînage</strong> non nulle à la rampe.",
+     "Erreur statique due à une <strong>perturbation</strong> (couple résistant, frottement sec) : un correcteur P seul la laisse non nulle.",
+     "Pour l'annuler : <strong>un intégrateur en amont de la perturbation</strong> dans la boucle (correcteur PI)."],
+   errors:["Confondre erreur en poursuite (consigne) et erreur en régulation (perturbation).",
+     "Dire « P seul → erreur statique » sans préciser que c'est dû à la <strong>perturbation</strong>, et que l'intégrateur doit être <em>en amont</em> de celle-ci."]},
+
+  {id:'pipid',title:'P, PI, PID : quel correcteur, quand ?',badge:B.slci,
+   jury:"Le proportionnel donne la rapidité mais laisse une erreur statique sous perturbation ; l'intégral l'annule au prix d'oscillations ; la dérivée amortit le dépassement et anticipe.",
+   extra:`<table class="tbl"><thead><tr><th>Correcteur</th><th>Effet</th><th>Limite</th></tr></thead><tbody>
+     <tr><td><strong>P</strong></td><td>Rapidité ↑, erreur ↓</td><td>Erreur statique sous perturbation ; trop de gain → instable</td></tr>
+     <tr><td><strong>PI</strong></td><td>Annule l'erreur statique</td><td>Peut osciller / ralentir</td></tr>
+     <tr><td><strong>PID</strong></td><td>Précision + dépassement maîtrisé (D anticipe)</td><td>Sensible au bruit (D) → PID filtré</td></tr></tbody></table>
+     <div class="blk tip"><div class="blk-label">Cas typiques</div><ul>
+     <li>EMERICC : P → dépassement > CDC ; PI → oscille ; <strong>PID → OK</strong>.</li>
+     <li>Axe vertical : poids = perturbation constante → <strong>l'action I est indispensable</strong>.</li>
+     <li>Une fois le D ajouté, le gain n'influe quasiment plus le temps de réponse.</li></ul></div>`,
+   must:["Choisir selon la <strong>perturbation</strong> : échelon de couple → besoin d'un intégrateur."],
+   errors:["Réciter l'effet des correcteurs <strong>sans savoir les placer sur le schéma-bloc</strong> : le jury repère ce par-cœur."]},
+
+  {id:'marges',title:'Marges de stabilité (Bode/Black)',badge:B.slci,
+   jury:"La marge de phase est l'angle restant avant −180° à la pulsation de coupure du gain ; la marge de gain, l'atténuation restante avant 0 dB à −180°.",
+   must:["<span class=fml>Mφ = 180° + arg[FTBO(jω_c)]</span> à |FTBO| = 1.",
+     "<span class=fml>MG = −|FTBO(jω_π)|_dB</span> à arg = −180°.",
+     "Critères concours usuels : <strong>Mφ ≥ 45°</strong> (souvent 60°), <strong>MG ≥ 6 dB</strong> (souvent 10 dB)."],
+   errors:["Confondre pulsation de coupure du gain et de la phase.",
+     "Oublier que sur un modèle 1er ordre MG = ∞, mais le réel se déstabilise (τe HF)."]},
+
+  {id:'echant',title:'Échantillonnage & retard',badge:B.slci,
+   jury:"L'échantillonnage introduit un retard d'une demi-période qui ajoute du déphasage : une période trop grande peut rendre le système instable, visible sur le Bode.",
+   must:["Retard ≈ <strong>Te/2</strong> → déphasage supplémentaire → perte de marge de phase.",
+     "Te trop grand → instabilité / mouvement saccadé ; Te trop petit → ondulation (retard de calcul, plateforme 6 axes).",
+     "Règle pratique : Te ≤ τm/10 environ."],
+   errors:["Ignorer l'effet du retard d'échantillonnage sur la stabilité.",
+     "Confondre échantillonnage adaptatif (PVT, RC4) et constant."]},
+ ]}]},
+
+/* ===================================================================== */
+/* TAB 6 — INFORMATIQUE                                                    */
+/* ===================================================================== */
+{key:'info',icon:'💻',name:'Informatique',
+ intro:"Le jury 2025 alerte : les algorithmes de base (intégration, recherche de zéro) sont <strong>moins bien connus</strong> qu'avant, et confondus entre eux. Connaître le principe derrière les boîtes noires (odeint) et savoir commenter avec recul = points faciles.",
+ sections:[
+ {id:'algos',title:'Algorithmes de base',fiches:[
+  {id:'integ',title:'Intégration numérique (Euler / trapèze)',badge:B.info,
+   jury:"J'intègre par la méthode des rectangles ou des trapèzes : j'accumule l'aire pas à pas. Je teste sur une constante : l'intégrale de 3 sur [0;8] doit valoir 24.",
+   must:["Sert à : reconstruire une position depuis une vitesse, une énergie depuis une puissance, un angle depuis une vitesse angulaire.",
+     "Résoudre une équa diff (MCC, pendule) = <strong>schéma d'Euler explicite</strong> : ω[k+1] = ω[k] + dt·(dω/dt)."],
+   extra:`<pre class="code"><span class="cm"># intégration par rectangles</span>
+I = 0
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(t)-1):
+    dt = t[k+1]-t[k]
+    I += y[k]*dt
+<span class="cm"># Euler explicite d'une équa diff dω/dt = f(ω)</span>
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(n-1):
+    omega[k+1] = omega[k] + dt*f(omega[k])</pre>`,
+   errors:["Confondre intégration et dérivation (erreur signalée par le jury).",
+     "Utiliser odeint sans savoir expliquer Euler derrière."]},
+
+  {id:'deriv',title:'Dérivation numérique',badge:B.info,
+   jury:"Je dérive par différence finie : (y[k+1]−y[k])/dt à droite, ou centrée pour plus de précision. Test sur 3t : la dérivée doit valoir 3.",
+   must:["Vitesse depuis une position : v[k] = (x[k+1] − x[k]) / dt.",
+     "Différence <strong>centrée</strong> plus précise : (x[k+1] − x[k−1]) / (2·dt).",
+     "La dérivation <strong>amplifie le bruit</strong> → souvent précédée d'un filtre."],
+   errors:["Dériver un signal bruité brut sans filtrage.",
+     "Décaler les indices de temps (oublier le facteur 2 du schéma centré)."]},
+
+  {id:'dicho',title:'Recherche de zéro par dichotomie',badge:B.info,
+   jury:"Je cherche le zéro d'une fonction monotone : je teste le signe au milieu de l'intervalle, je garde la moitié où la fonction change de signe, et je répète jusqu'à la précision voulue.",
+   must:["Condition d'application : <span class=fml>f(a)·f(b) &lt; 0</span> (un seul changement de signe).",
+     "Usage typique : résoudre la <strong>loi E-S d'un 4 barres</strong> (FAAC, pince), ou un extremum (zéro de la dérivée)."],
+   extra:`<pre class="code"><span class="kw">def</span> <span class="fn">dichotomie</span>(f, a, b, eps):
+    <span class="kw">while</span> b - a &gt; eps:
+        m = (a + b)/<span class="nb">2</span>
+        <span class="kw">if</span> f(a)*f(m) &lt; <span class="nb">0</span>:
+            b = m
+        <span class="kw">else</span>:
+            a = m
+    <span class="kw">return</span> (a + b)/<span class="nb">2</span></pre>`,
+   errors:["Oublier de vérifier f(a)·f(b) < 0 avant de lancer la boucle.",
+     "Confondre dichotomie (zéro) et autres méthodes (golden search pour un minimum)."]},
+
+  {id:'moindres',title:'Régression / moindres carrés',badge:B.info,
+   jury:"La méthode des moindres carrés cherche la droite (ou le plan) qui minimise la somme des écarts au carré entre le modèle et les points mesurés.",
+   must:["Usage : étalonner un capteur (tension ↔ masse), trouver un défaut de planéité (plan des moindres carrés), relier des paramètres.",
+     "Renvoie les coefficients de l'approximation linéaire ; le défaut = distance max des points au plan."],
+   errors:["Confondre régression (modèle imposé) et interpolation (passe par tous les points)."]},
+
+  {id:'filtre',title:'Filtrage passe-bas (Euler)',badge:B.info,
+   jury:"Pour lisser un signal bruité (accéléromètre), j'implémente un passe-bas du 1er ordre par schéma d'Euler ; je compare brut et filtré.",
+   must:["Passe-bas 1er ordre discrétisé : y[k] = y[k−1] + (dt/τ)·(x[k] − y[k−1]).",
+     "Filtre complémentaire : passe-haut sur le gyro + passe-bas sur l'accéléro → angle robuste.",
+     "Filtre réjecteur calé sur la pulsation propre de la structure (CoMax : éviter la résonance de la potence)."],
+   errors:["Filtre dont le numérateur/dénominateur n'est pas calé sur la bonne pulsation.",
+     "Oublier l'attention aux variables dans la formule de récurrence (codage numérique)."]},
+ ]},
+ {id:'exploit',title:'Exploitation des données',fiches:[
+  {id:'csv',title:'Lire un fichier CSV',badge:B.info,
+   jury:"J'ouvre le fichier, je saute la ligne de titres, je découpe chaque ligne au séparateur, et je convertis en flottant — en remplaçant la virgule décimale par un point si besoin.",
+   extra:`<pre class="code">temps, position, vitesse = [], [], []
+f = <span class="fn">open</span>(<span class="st">"data007.csv"</span>, <span class="st">"r"</span>)
+f.readline()              <span class="cm"># ignore la ligne de titres</span>
+<span class="kw">for</span> ligne <span class="kw">in</span> f:
+    c = ligne.split(<span class="st">";"</span>)            <span class="cm"># séparateur ;</span>
+    temps.append(<span class="fn">float</span>(c[<span class="nb">0</span>].replace(<span class="st">","</span>, <span class="st">"."</span>)))
+    position.append(<span class="fn">float</span>(c[<span class="nb">1</span>].replace(<span class="st">","</span>, <span class="st">"."</span>)))
+    vitesse.append(<span class="fn">float</span>(c[<span class="nb">2</span>].replace(<span class="st">","</span>, <span class="st">"."</span>)))
+f.close()</pre>`,
+   must:["Vérifier l'<strong>ordre des colonnes</strong> en ouvrant le CSV dans un tableur (il dépend des grandeurs cochées à l'export).",
+     "Attention au séparateur (souvent <span class=kbd>;</span>) et à la <strong>virgule décimale</strong>."],
+   errors:["Oublier le replace(\",\", \".\") → erreur de conversion float.",
+     "Taper les listes à la main au lieu de lire le fichier."]},
+
+  {id:'decode',title:'Décoder un codeur incrémental (sens + comptage)',badge:B.info,
+   jury:"À partir des deux voies A et B, l'ordre des fronts donne le sens : si A monte et A ≠ B, c'est un sens ; si A monte et A = B, c'est l'autre.",
+   extra:`<pre class="code"><span class="kw">def</span> <span class="fn">sens</span>(a, b):
+    L = []
+    <span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(a)-1):
+        <span class="kw">if</span> a[k] &lt; a[k+1] <span class="kw">and</span> a[k+1] != b[k+1]:
+            L.append(<span class="st">"sens 1"</span>)
+        <span class="kw">if</span> a[k] &lt; a[k+1] <span class="kw">and</span> a[k+1] == b[k+1]:
+            L.append(<span class="st">"sens 2"</span>)
+    <span class="kw">return</span> L</pre>`,
+   must:["3 niveaux de comptage : fronts montants de A (×1), tous les fronts de A (×2), fronts de A et B (×4).",
+     "Position relative → toujours associer une <strong>prise d'origine</strong>."],
+   errors:["Confondre détection du sens (comparaison A/B) et comptage de la résolution."]},
+
+  {id:'commenter',title:'Commenter un programme (prendre du recul)',badge:B.info,
+   jury:"Ce programme lit les mesures, applique [filtre / intégration / dichotomie], puis compare au modèle ; voici ce qu'il calcule globalement et la grandeur de sortie.",
+   must:["Le jury veut le <strong>rôle global</strong> du programme et l'algorithme reconnu, pas une lecture ligne par ligne des commentaires.",
+     "Identifier : entrées (fichier/listes), traitement (l'algo), sortie (courbe, paramètre), puis tester sa proposition.",
+     "Savoir <strong>débuguer</strong> : démarche de recherche de bogues attendue."],
+   errors:["Paraphraser les commentaires du jury sans dire ce que fait le programme.",
+     "Ne pas tester sa modification."]},
+ ]}]},
+
+/* ===================================================================== */
+/* TAB 7 — FABRICATION & GPS                                               */
+/* ===================================================================== */
+{key:'fab',icon:'🛠️',name:'Fabrication & GPS',
+ intro:"La Partie 5 finit souvent sur une pièce : matériau, procédé, cotation. Justifier chaque choix et <strong>montrer la pièce sur la machine</strong> rapporte les points ; citer un procédé sans justification ne suffit pas.",
+ sections:[
+ {id:'matproc',title:'Matériaux & procédés',fiches:[
+  {id:'alu-acier',title:'Aluminium vs Acier : justifier le choix',badge:B.fab,
+   jury:"Pour une pièce mobile, je choisis l'aluminium : plus léger, il réduit l'inertie et le couple nécessaire, et il s'usine facilement. L'acier serait retenu si la résistance primait.",
+   extra:`<table class="tbl"><thead><tr><th>Critère</th><th>Aluminium (2017A / AU4G)</th><th>Acier</th></tr></thead><tbody>
+     <tr><td>Masse</td><td class="ok">Légère (~2,7 g/cm³)</td><td class="no">Lourde (~7,8)</td></tr>
+     <tr><td>Usinabilité</td><td class="ok">Excellente</td><td>Bonne, plus lente</td></tr>
+     <tr><td>Résistance</td><td>Suffisante (charges modérées)</td><td class="ok">Supérieure</td></tr>
+     <tr><td>Coût d'usinage</td><td class="ok">Moindre</td><td class="no">Plus élevé</td></tr></tbody></table>`,
+   must:["Lier le choix à la <strong>fonction</strong> : pièce mobile → léger (inertie) ; pièce chargée → résistant.",
+     "Justifier, ne pas citer."],
+   errors:["Donner un matériau sans relier à l'inertie / aux performances dynamiques."]},
+
+  {id:'procede',title:'Choisir un procédé (CNC, moulage, injection)',badge:B.fab,
+   jury:"La pièce est prismatique, en petite série → fraisage CNC. Si la forme est complexe en série, j'envisage le moulage ; pour du plastique en grande série, l'injection.",
+   must:["<strong>Forme + nombre de pièces</strong> décident : prismatique/petite série → fraisage CNC ; forme complexe → moulage (coquille/fonderie) puis usinage de finition ; plastique grande série → injection.",
+     "Indices d'usinage : <strong>stries hélicoïdales</strong> dans les perçages = passage du foret.",
+     "Fabrication additive (FDM) : dépôt de fil fondu couche par couche, pièce plastique."],
+   errors:["Citer un procédé sans le justifier par la forme/série, et <strong>sans montrer la pièce sur la machine</strong> (le jury l'exige pour les points)."]},
+ ]},
+ {id:'gps',title:'Cotation GPS',fiches:[
+  {id:'itforme',title:'IT forme < orientation < position',badge:B.fab,
+   jury:"Les intervalles de tolérance se hiérarchisent : forme plus serré qu'orientation, plus serré que position. Une spécification de position contient implicitement l'orientation et la forme.",
+   must:["<span class=fml>IT forme &lt; IT orientation &lt; IT position</span>.",
+     "Forme (planéité, circularité) ; orientation (parallélisme, perpendicularité ⊥) ; position (localisation, coaxialité).",
+     "Une tolérance ⊥ Ø0,2 A = l'axe doit tenir dans un cylindre Ø0,2 mm par rapport au plan de référence A."],
+   errors:["Inverser la hiérarchie des IT.",
+     "Confondre spécification de forme (intrinsèque) et de position (relative à une référence)."]},
+
+  {id:'specs',title:'Spécifications fréquentes',badge:B.fab,
+   jury:"Le parallélisme des rails évite le coincement du chariot ; la coaxialité moteur/réducteur évite les sur-couples ; la perpendicularité garantit l'orientation de l'axe.",
+   extra:`<table class="tbl"><thead><tr><th>Spécification</th><th>Fonction garantie</th></tr></thead><tbody>
+     <tr><td><strong>Parallélisme</strong> des rails</td><td>Pas de serrage/blocage du chariot dans la glissière.</td></tr>
+     <tr><td><strong>Coaxialité</strong> moteur/réducteur</td><td>Évite sur-couples et usure prématurée (+ joint élastique).</td></tr>
+     <tr><td><strong>Perpendicularité</strong> ⊥</td><td>Orientation d'un alésage/axe par rapport à une face.</td></tr>
+     <tr><td><strong>Planéité</strong> du plateau</td><td>Évite le voilage et le battement axial.</td></tr></tbody></table>`,
+   must:["Relier <u>chaque</u> spécification à une fonction (liaison, guidage, équilibrage)."],
+   errors:["Citer « parallélisme, coaxialité » sans dire <strong>pourquoi</strong> (à quelle fonction ça sert)."]},
+
+  {id:'ajust',title:'Ajustements & rugosité',badge:B.fab,
+   jury:"L'ajustement rail/chariot est glissant (H7/g6) pour un jeu minimal sans contrainte ; la lettre majuscule désigne l'alésage, la minuscule l'arbre.",
+   must:["<strong>Ajustement glissant</strong> H7/g6 ou H7/f6 : jeu minimal, pas de coincement.",
+     "Majuscule = pièce contenante (alésage), minuscule = pièce contenue (arbre).",
+     "<strong>Rugosité Ra</strong> soignée sur les zones de frottement/étanchéité (ex : Ra ≤ 0,8 µm sur flancs d'encoche)."],
+   errors:["Inverser majuscule (alésage) et minuscule (arbre).",
+     "Oublier la rugosité sur les surfaces fonctionnelles."]},
+ ]}]},
+
+/* ===================================================================== */
+/* TAB 8 — SYSTÈMES (référence)                                            */
+/* ===================================================================== */
+{key:'sys',icon:'🤖',name:'Systèmes',
+ intro:"Fiches express par système : l'accroche à dire au jury, les incontournables (chaînes + particularité signature) et le piège propre à chacun. À adapter au scénario réel — ne pas réciter (le jury change le sujet).",
+ sections:[
+ {id:'axes',title:'Axes asservis (les plus fréquents)',fiches:[
+  {id:'s-indexa',title:'Indexa — table d’indexage (Croix de Malte)',badge:B.sys,
+   jury:"Indexa positionne un plateau sur des positions angulaires régulières grâce à une croix de Malte qui transforme la rotation continue du moteur en rotation intermittente, avec verrouillage géométrique positif.",
+   must:["Tombé en 2022, 2023, 2025. Particularité = <strong>croix de Malte</strong> (pas Δθ₂ = 360°/n, τ = (n−2)/2n).",
+     "Énergie : EDF sinus → transfo → pont de Graetz → filtre C → hacheur 4 quadrants → MCC → réducteur → disque menant.",
+     "Info : codeur incrémental (A/B/Z), tachy, inductif (position indexée)."],
+   errors:["Surprise classique : en Partie 3, le moteur n'est pas un MCC mais un <strong>MAS</strong> → revoir le schéma-bloc de la Partie 2.",
+     "Partie 4 : tangente à l'origine horizontale → poser quand même l'hypothèse d'un 1er ordre."],
+   tip:"Le schéma cinématique de la croix de Malte est la difficulté n°1 : entraîne-toi à le tracer et à écrire r = a·sin(π/n)."},
+
+  {id:'s-emericc',title:'EMERICC / Axe linéaire — chariot asservi en position',badge:B.sys,
+   jury:"L'axe linéaire EMERICC reproduit un axe numérique de machine-outil : un chariot asservi en position, entraîné par MCC + courroie crantée, mesuré par codeur incrémental, avec prise d'origine.",
+   must:["Tombé en 2023, 2024. Particularités : <strong>masse variable</strong> (disques de 1 kg), guidage interchangeable (galets/glissières bronze), PWM 8 bits signé.",
+     "Liaison vis-écrou/courroie → V = R·Ω. Hyperstatisme de la glissière à galets à calculer.",
+     "Correcteurs : P → dépassement > CDC ; PI → oscille ; <strong>PID → respecte le CDC</strong>."],
+   errors:["Oublier la prise d'origine (codeur incrémental relatif).",
+     "Choix matériau chariot : aluminium (léger → faible inertie), à justifier par les performances dynamiques."]},
+
+  {id:'s-controlx',title:'Control’X — axe d’un portique pick-and-place',badge:B.sys,
+   jury:"Control'X est un axe isolé d'un robot portique 3 axes Schneider, asservi en position : efforts extérieurs quasi nuls, c'est un asservissement « pur » qui ne lutte que contre l'inertie.",
+   must:["Chaîne : alim découpage → variateur pont en H (gain pur B) → MCC → joint élastique → train épi (i=3) → poulie-courroie (R=24,67 mm) → chariot.",
+     "<strong>C'est la mesure qui est adaptée, pas la consigne</strong> → retour unitaire, gain codeur sans influence sur la BO.",
+     "Codeur ×4 (4000 inc/tour), prise d'origine ; capteurs pédagogiques : jauge, règle magnétique, tachy."],
+   errors:["Mettre l'adaptateur avant le comparateur (le gain capteur influerait sur la BO).",
+     "Oublier de justifier le joint élastique (réduit l'hyperstatisme, absorbe les désalignements)."]},
+
+  {id:'s-axevert',title:'Axe vertical — translation verticale asservie',badge:B.sys,
+   jury:"L'axe vertical translate une charge à la verticale par vis-écrou ; sa spécificité est le poids, perturbation constante qui impose une action intégrale.",
+   must:["Tombé en 2018, 2025. MCC → réducteur → vis-écrou (irréversible : ne redescend pas seul).",
+     "Le <strong>poids = couple résistant permanent</strong> dans l'équation du MCC → sans intégrateur, erreur statique permanente.",
+     "Progression : P (dépassement) → PI (annule l'erreur, peut osciller) → PID."],
+   errors:["Traiter comme un axe horizontal (oublier le Cr de pesanteur).",
+     "Oublier l'irréversibilité de la vis-écrou (sécurité, maintien sans frein)."]},
+
+  {id:'s-tour',title:'Tour 2 axes — axe d’usinage',badge:B.sys,
+   jury:"Le tour 2 axes usine des pièces de révolution : un axe Z motorisé asservi en position, transmission poulie-courroie puis roue-vis sans fin, avec un frein simulant l'effort de coupe.",
+   must:["Chaîne : 230 V → transfo/redresseur/lisseur → hacheur → MCC → pignon-crémaillère/roue-vis → chariot Z.",
+     "Info Python fréquent : décodage du codeur (sens + 3 niveaux de comptage).",
+     "Rendement de la liaison vis-écrou via abaque (angle d'hélice, nombre de dents)."],
+   errors:["Modèle 2e ordre apériodique → 1er ordre (une constante de temps négligeable + théorème du retard) : justifier les hypothèses.",
+     "Attention à la glissière à galets (pivots + contacts sphériques, réglage par excentrique)."]},
+ ]},
+ {id:'robots',title:'Robots, parallèles & câbles',fiches:[
+  {id:'s-plateforme',title:'Plateforme 6 axes (hexapode de Gough-Stewart)',badge:B.sys,
+   jury:"L'hexapode reproduit un simulateur de mouvement : 6 vérins électriques en parallèle relient l'embase à la plateforme mobile, donnant 6 degrés de liberté avec une grande rigidité et de faibles inerties.",
+   must:["<strong>Parallèle vs série</strong> : moteurs près de la base → faible inertie, grande rigidité, bonne restitution d'accélération ; mais espace de travail réduit et MGD complexe.",
+     "Rotules aux extrémités → chaque jambe = <strong>barre en effort axial pur</strong> → statique isostatique (6 efforts / 6 équations).",
+     "7e axe isolé pour étudier l'asservissement d'un vérin sans couplage."],
+   errors:["Confondre MGI (situation → longueurs, <u>simple</u>) et MGD (longueurs → situation, <u>complexe</u>) : c'est l'inverse des robots séries.",
+     "Oublier le rôle des rotules (effort axial, pas de moment)."]},
+
+  {id:'s-rc4',title:'RC4 — robot à câbles à 4 enrouleurs',badge:B.sys,
+   jury:"Le RC4 déplace une plateforme dans un plan vertical par quatre câbles enroulés indépendamment ; les câbles ne travaillent qu'en traction, et la loi inverse donne les longueurs en fonction de la position.",
+   must:["Particularité : 2 ddl dans le plan mais 4 câbles ; moteurs déportés avec poulies (on néglige l'enroulement sur le tambour).",
+     "Info : <strong>loi inverse</strong> (longueur des câbles = f(x, y, θ)) en Python — à bien établir, elle sert à la programmation.",
+     "Codeurs magnétiques par moteur, <strong>bus CAN</strong>, jauge de contrainte (tension de câble)."],
+   errors:["Oublier l'hypothèse plan + symétrie (on désactive les 2 câbles du bas pour la SLCI).",
+     "Échantillonnage adaptatif (PVT), pas constant."]},
+
+  {id:'s-pelleteuse',title:'Pelleteuse électrique ERM (bras 3 axes + IA)',badge:B.sys,
+   jury:"La pelleteuse ERM est un bras 3 axes à vérins électriques instrumentés, avec un système 4 barres au godet ; on étudie l'asservissement, la géométrie pour garder le godet horizontal, et la statique.",
+   must:["3 vérins électriques (position + effort) remplacent l'hydraulique réel ; 4 codeurs angulaires ; capteurs de courant.",
+     "Asservissement en <strong>cascade</strong> : boucle interne de vitesse (Hall) dans boucle externe de position (codeur).",
+     "Système 4 barres au godet → loi E-S + hyperstatisme ; RDM sur la bielle 4."],
+   errors:["Oublier de comparer au réel (moteur thermique + pompe hydraulique vs électrique instrumenté).",
+     "Ne pas justifier les vérins électriques (effort contrôlable, capteurs intégrés, TP statique/énergétique)."]},
+
+  {id:'s-ericc',title:'Robot Ericc / Bras BETA — bras rotatifs',badge:B.sys,
+   jury:"Ces bras articulés asservis en position illustrent un robot série : segments en cascade, inerties variables, et un réducteur à fort rapport (Harmonic Drive ou train cylindrique).",
+   must:["Bras BETA : intervient en milieu nucléaire ; translation + rotation asservies, réducteur r = 1/88, pignon-crémaillère.",
+     "<strong>Inertie variable</strong> : quand le bras se déploie, J augmente → la FT de l'axe de rotation change au cours du temps.",
+     "Capteurs : potentiomètre 10 tours (grossier, absolu) + résolveur/codeur (fin, fonctionnel) + TOR de sécurité."],
+   errors:["Arc-boutement sur l'axe de translation si l'effort pignon-crémaillère est trop excentré (f > tan φ).",
+     "Oublier que le système n'est pas invariant (inertie dépend de la position)."]},
+ ]},
+ {id:'transfo-mvt',title:'Transformation de mouvement',fiches:[
+  {id:'s-uhing',title:'UHING — trancannage',badge:B.sys,
+   jury:"Le système UHING répartit régulièrement un fil sur une bobine : trois roulements orientables forment un contact hélicoïdal avec l'axe rotatif, convertissant la rotation continue en translation alternative à pas réglable, avec un seul moteur.",
+   must:["Tombé en sujet « performances cinématiques et dynamiques d'un système de trancannage ».",
+     "Un seul moteur ; changement de sens rapide en butée tout en gardant un pas constant.",
+     "5 capteurs : I induit, U alim, fréquence moteur (tachy), vitesse module (tachy), position galets (potentiomètre capacitif ½ tour)."],
+   errors:["Confondre vitesse mesurée et vitesse calculée (V_glissement = V_mesurée − V_calculée).",
+     "Oublier que les capteurs sont ajoutés (inutiles en usage industriel)."]},
+
+  {id:'s-slider',title:'Slider — rail de travelling caméra',badge:B.sys,
+   jury:"Le Slider déplace une caméra à vitesse maîtrisée par une poulie-courroie à 2 brins : grâce au montage en poulie mobile, le chariot va deux fois plus vite et deux fois plus loin que le rail.",
+   must:["<span class=fml>x_chariot = 2·x_rail</span> (composition des mouvements / Varignon).",
+     "Prise d'origine obligatoire (codeur Hall 64 CPR relatif) + 2 inductifs de butée.",
+     "Loi en trapèze de vitesse (BO) : aire sous v(t) = distance ; correcteur (1/41,89)·(Kp + Ki/p)."],
+   errors:["Oublier l'effet ×2 du montage 2 brins.",
+     "Partie statique/basculement (jauges sous les pieds) souvent inachevée : connaître la démarche d'isolement."]},
+
+  {id:'s-mobycrea',title:'Mobycrea — berceur de bébé',badge:B.sys,
+   jury:"Mobycrea berce un bébé selon deux mouvements : poulie-courroie + roue-vis sans fin + bielle-manivelle transforment la rotation continue en translations alternées verticale et horizontale.",
+   must:["2 chaînes de puissance (horizontale = excentrique-bielle ; verticale = bielle-manivelle).",
+     "Le cœur du TP = <strong>cinématique et trajectoires</strong> : schéma cinématique soigné + loi bielle-manivelle.",
+     "Tracker (caméra) pour mesurer vitesse/accélération ; hyperstatisme de la glissière à galets."],
+   errors:["Négliger la longueur des bielles devant les manivelles sans le dire (hypothèse).",
+     "Alternatives rotation→translation alternée si demandé : croix de Malte (le galet sort de la rainure à chaque tour)."]},
+
+  {id:'s-cordeuse',title:'Cordeuse — mise en tension',badge:B.sys,
+   jury:"La cordeuse tend une corde à un effort consigne ; un potentiomètre linéaire mesure la déformation d'un ressort pour en déduire la force, et le motoréducteur engrène sur deux roues pour équilibrer la roue-vis.",
+   must:["Capteurs : effort + potentiomètre rotatif (pédagogiques) ; potentiomètre linéaire (fonctionnel, via ressort) ; 2 butées.",
+     "Questions classiques : calcul d'<strong>arc-boutement</strong>, raideur du ressort, gain du potentiomètre.",
+     "Le potentiomètre rotatif est monté sur une roue de plus grand diamètre (plage de fonctionnement)."],
+   errors:["Oublier le détour ressort → force pour la mesure d'effort.",
+     "Sortir l'arc-boutement sans la condition f > tan φ."]},
+ ]},
+ {id:'prehension',title:'Préhension, manipulation & énergie',fiches:[
+  {id:'s-pince',title:'Pince Robotiq adaptative (X-Pince)',badge:B.sys,
+   jury:"La pince adaptative saisit des objets variés grâce au sous-actionnement : chaque doigt a deux phalanges mais un seul moteur, ce qui adapte automatiquement la prise à la forme de l'objet.",
+   must:["<strong>Sous-actionnement</strong> = moins d'actionneurs que de degrés de liberté → adaptation (la « signature »).",
+     "Deux modes géométriques : prise parallèle / enveloppante (non commandés, dépendent de la position).",
+     "X-Pince : servo-MCC + capteur FSR (effort) + Teensy + USB ≠ Robotiq commercial (roue-vis auto-bloquante + Modbus). Savoir comparer = bonus."],
+   errors:["Réciter un cours générique « énergie pneumatique » : ici c'est <strong>électrique</strong>, pas de distributeur ni clapet.",
+     "Confondre résolution (C/255) et répétabilité (dispersion mesurée)."]},
+
+  {id:'s-comax',title:'CoMax — assistance à la manutention (cobot)',badge:B.sys,
+   jury:"CoMax assiste l'opérateur pour limiter les troubles musculo-squelettiques : un capteur d'effort lit l'intention de l'utilisateur et le moteur fournit la réaction dynamique nécessaire.",
+   must:["Capteurs : effort (jauges, fonctionnel), codeur incrémental + inductif (prise d'origine), courant moteur.",
+     "Détermination de J_eq par énergie cinétique (ramenée à l'arbre moteur) + trapèze de vitesse.",
+     "Filtre réjecteur calé sur la pulsation propre de la potence (éviter la résonance)."],
+   errors:["Oublier la prise d'origine du codeur.",
+     "RDM de la base + nervures de consolidation des soudures (Partie 5) à savoir justifier."]},
+
+  {id:'s-falcon',title:'Falcon — interface haptique',badge:B.sys,
+   jury:"Le Falcon est un dispositif haptique : il acquiert une position spatiale et génère un retour d'effort représentant l'interaction avec un monde virtuel ou un robot téléopéré.",
+   must:["Loi E-S entre angle des bras et déplacement (translation pure) → connaître le programme de <strong>dichotomie</strong>.",
+     "Cm = Kc·I ; déterminer Ke (à couple nul), Kc (pente Cm/I), Jeq et Cres par TEC.",
+     "Si Ke = Kc → pertes électromagnétiques négligeables."],
+   errors:["Fabrication : moulage coquille (forme complexe), aluminium, plan de joint — à justifier.",
+     "Échantillonnage : correcteur à avance de phase pour apporter de la phase vers −180°."]},
+
+  {id:'s-equilibreuse',title:'Équilibreuse de roues',badge:B.sys,
+   jury:"L'équilibreuse rend les actions de liaison indépendantes du mouvement : il faut placer le centre d'inertie sur l'axe (équilibrage statique) et annuler les produits d'inertie (équilibrage dynamique).",
+   must:["Équilibrage statique : G sur l'axe de rotation ; dynamique : produits d'inertie nuls (D = E = 0 pour une rotation autour de x).",
+     "Capteur <strong>piézoélectrique</strong> : la déformation déplace les charges → polarisation → tension ∝ force.",
+     "Protocole : mesurer Ø jante/roue, monter la bague non excentrique, lancer, placer les masselottes guidé par les signaux."],
+   errors:["Confondre équilibrage statique (G sur l'axe) et dynamique (produits d'inertie).",
+     "Oublier le principe du capteur piézoélectrique."]},
+ ]},
+ {id:'ouvre-hydro',title:'Ouvre-portails, barrières & hydraulique',fiches:[
+  {id:'s-faac',title:'FAAC / Domoticc — ouvre-portail',badge:B.sys,
+   jury:"L'ouvre-portail entraîne un vantail via un bras articulé (mécanisme 4 barres) avec une loi entrée-sortie non linéaire, et un limiteur de couple anti-écrasement ; le système n'est pas asservi, il est commandé en boucle ouverte temporisée.",
+   must:["4 barres → loi θ_vantail = f(θ_bras) sans forme analytique → <strong>dichotomie</strong>.",
+     "Réducteur épicycloïdal (rapport 1/1296, Willis) + <strong>limiteur de couple</strong> (rondelles Belleville) = sécurité.",
+     "Réducteur à vis sans fin = irréversible → maintien fermé sans frein."],
+   errors:["Dire que le système est asservi : il est en <strong>boucle ouverte</strong>.",
+     "Version hydraulique (FAAC 402) : moteur asynchrone + condensateur de déphasage, pompe 2 sens, régulateurs de pression (anti-écrasement), clapets anti-retour, vérin double effet."]},
+
+  {id:'s-barriere',title:'Barrière Sympact',badge:B.sys,
+   jury:"La barrière Sympact lève une lisse de 0° à 90° en moins d'une seconde ; la cinématique bielle-manivelle est « intelligente » car la vitesse de sortie s'annule aux points morts, évitant les décélérations brutales.",
+   must:["Cinématique bielle-manivelle : c'est la <strong>géométrie</strong> qui impose la vitesse de la lisse, pas le moteur.",
+     "Rayon de manivelle R réglé pour la <strong>réversibilité</strong> (lever à la main en cas de panne) — trop grand → arc-boutement.",
+     "Détermination de la raideur k du ressort d'équilibrage par PFS (couple moteur minimal)."],
+   errors:["Oublier le rôle d'équilibrage du ressort (couple moteur minimal).",
+     "Confondre réversibilité et irréversibilité selon R."]},
+
+  {id:'s-pilote',title:'Pilote automatique de bateau (hydraulique)',badge:B.sys,
+   jury:"Le pilote maintient le cap : il compare le cap mesuré au compas à la consigne et agit sur le safran via une chaîne électro-hydraulique — moteur CC, pompe à pistons axiaux, vérin double tige.",
+   must:["Chaîne électro-hydraulique : MCC → pompe à 6 pistons axiaux → vérin double tige → bras de mèche.",
+     "<strong>Vérin double tige</strong> : sections égales → même effort en poussée et traction.",
+     "Pompe : débit réglé par l'inclinaison du plateau ; <strong>nombre impair de pistons</strong> → débit plus régulier (moins d'ondulations)."],
+   errors:["Oublier le rôle de l'électrovanne by-pass (manœuvre manuelle de la barre).",
+     "Python : débit instantané d'un piston puis débit total — distinguer les deux."]},
+ ]},
+ {id:'drones-mesure',title:'Drones, stabilisation & mesure',fiches:[
+  {id:'s-drone',title:'Drone D²C / quadricoptère',badge:B.sys,
+   jury:"Le D²C est une maquette de drone à un seul degré de liberté en tangage : deux moteurs-hélices sur un balancier permettent d'étudier la stabilisation d'attitude en sécurité.",
+   must:["Besoin de <strong>deux capteurs</strong> pour l'angle : gyromètre (dynamique, mais dérive) + accéléromètre (absolu, mais bruité) → filtre complémentaire.",
+     "Boucle interne de vitesse (gyro) + boucle externe de position (angle filtré).",
+     "Moteurs commandés par signaux PPM via ESC ; énergie LiPo sur le drone réel."],
+   errors:["Croire qu'un seul capteur suffit pour l'angle.",
+     "Python : filtre passe-bas (Euler) sur l'accéléromètre bruité, à savoir coder."]},
+
+  {id:'s-gimbless',title:'Nacelle Gimbless — stabilisation 3 axes',badge:B.sys,
+   jury:"La nacelle Gimbless stabilise une caméra sur trois axes (lacet, tangage, roulis) malgré les mouvements du porteur, grâce à des moteurs brushless et une fusion de données par filtre de Kalman.",
+   must:["3 gyroscopes + 3 accéléromètres + 3 magnétomètres (un par axe) → algorithme AHRS.",
+     "<strong>Filtre de Kalman</strong> pour compenser accélérations passagères, vibrations magnétiques.",
+     "Moteur brushless outrunner 22 pôles, préactionneur dans la carte (3 tensions déphasées)."],
+   errors:["Oublier le rôle du filtre de Kalman / de la fusion de données.",
+     "Confondre les 3 axes (lacet/tangage/roulis)."]},
+
+  {id:'s-tamiya',title:'Tamiya TT02 — banc de roulement véhicule',badge:B.sys,
+   jury:"La voiture Tamiya sur banc instrumenté permet d'étudier en sécurité accélération, motricité et asservissement de vitesse ; le banc mesure directement l'effort de poussée et donc le couple résistant.",
+   must:["Chaîne : alim → ESC (variateur) → moteur → transmission 4×4 → roues → rouleaux du banc → frein.",
+     "Rouleaux acier plein : <span class=fml>J = mR²/2</span> → reproduit l'inertie d'un véhicule réel.",
+     "Asservissement de vitesse : P seul → erreur statique non nulle face au couple résistant ; PI pour l'annuler."],
+   errors:["Oublier que l'intégrateur doit être <em>en amont</em> de la perturbation de couple.",
+     "Calcul du moment d'inertie du cylindre (plein mR²/2 vs creux m(R²+r²)/2)."]},
+
+  {id:'s-renishaw',title:'Renishaw — palpeur de mesure (MMT)',badge:B.sys,
+   jury:"Le palpeur Renishaw mesure une géométrie sur machine : une liaison isostatique à tripode (3 sphères / 3 cylindres) garantit une excellente répétabilité ; au contact, le circuit s'ouvre et la position XYZ est enregistrée.",
+   must:["Liaison <strong>isostatique</strong> (tripode) → répétabilité après chaque contact.",
+     "Capteur de contact <strong>TOR</strong> : avant contact circuit fermé, après contact circuit ouvert → détection.",
+     "Position XYZ calculée par la CN ; Python : méthode des <strong>moindres carrés</strong> (diamètre, planéité, circularité)."],
+   errors:["Oublier que la détection est binaire (TOR), la position venant de la machine.",
+     "Confondre cercle inscrit/circonscrit pour le défaut de circularité."]},
+ ]}]}
+];
+
+/* =========================================================================
+   RENDER
+   ========================================================================= */
+const $=s=>document.querySelector(s);
+const tabsEl=$('#tabs'), sideEl=$('#sidebar'), contentEl=$('#content'), footEl=$('#footer');
+let activeTab=0;
+
+function countFiches(tab){return tab.sections.reduce((a,s)=>a+s.fiches.length,0);}
+
+/* tabs */
+DATA.forEach((tab,i)=>{
+  const b=document.createElement('button');
+  b.className='tab'+(i===0?' active':'');
+  b.innerHTML=`<span class="ti">${tab.icon}</span><span>${tab.name}</span><span class="cnt">${countFiches(tab)}</span>`;
+  b.onclick=()=>selectTab(i);
+  tabsEl.appendChild(b);
+});
+
+function badge(b){return `<span class="badge ${b[1]}">${b[0]}</span>`;}
+
+function juryBlock(j){
+  let inner;
+  if(Array.isArray(j)){
+    inner=j.map((q,i)=>`<p class="quote${i>0?' multi':''}">«&nbsp;${q}&nbsp;»</p>`).join('');
+  }else{
+    inner=`<p class="quote">«&nbsp;${j}&nbsp;»</p>`;
+  }
+  return `<div class="blk jury"><div class="blk-label">🎙 À dire au jury</div>${inner}</div>`;
+}
+function listBlock(cls,label,items){
+  if(!items||!items.length)return'';
+  return `<div class="blk ${cls}"><div class="blk-label">${label}</div><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+function tipBlock(t){return t?`<div class="blk tip"><div class="blk-label">💡 Astuce</div><p>${t}</p></div>`:'';}
+
+function ficheHTML(f){
+  return `<div class="card" data-search="${(f.title+' '+(f.errors||[]).join(' ')+' '+(f.must||[]).join(' ')).toLowerCase().replace(/"/g,'')}">
+    <div class="card-head">
+      ${badge(f.badge)}
+      <span class="card-title">${f.title}</span>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+    <div class="card-body-wrap"><div class="card-body-inner"><div class="card-body">
+      ${juryBlock(f.jury)}
+      ${listBlock('must','📌 Incontournables',f.must)}
+      ${listBlock('err','⚠ Erreurs fréquentes',f.errors)}
+      ${tipBlock(f.tip)}
+      ${f.extra?`<div class="extra">${f.extra}</div>`:''}
+    </div></div></div>
+  </div>`;
+}
+
+function renderContent(){
+  const tab=DATA[activeTab];
+  contentEl.innerHTML=
+    `<button class="mob-side-toggle" id="mobSide">☰ Sections</button>
+     <div class="tab-intro"><h2><span>${tab.icon}</span>${tab.name}</h2><p>${tab.intro}</p></div>`+
+    tab.sections.map(sec=>`
+      <section class="section" id="sec-${sec.id}">
+        <div class="sec-head"><h3>${sec.title}</h3><span class="cnt">${sec.fiches.length} fiche${sec.fiches.length>1?'s':''}</span></div>
+        ${sec.fiches.map(ficheHTML).join('')}
+      </section>`).join('');
+
+  /* accordion */
+  contentEl.querySelectorAll('.card-head').forEach(h=>{
+    h.onclick=()=>h.parentElement.classList.toggle('open');
+  });
+  /* mobile sidebar toggle */
+  const ms=$('#mobSide'); if(ms) ms.onclick=()=>sideEl.classList.toggle('mobile-open');
+
+  renderSidebar();
+  if(window.renderMathInElement){
+    renderMathInElement(contentEl,{delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false}
+    ],throwOnError:false});
+  }
+  setupSpy();
+}
+
+function renderSidebar(){
+  const tab=DATA[activeTab];
+  sideEl.innerHTML=`<div class="side-title">${tab.name}</div><nav class="side-nav">`+
+    tab.sections.map(sec=>`<a class="side-link" data-sec="sec-${sec.id}">
+        <span>${sec.title}</span><span class="n">${sec.fiches.length}</span></a>`).join('')+
+    `</nav><div class="side-foot">Calibré sur les synthèses de TP de la promo et le rapport de jury 2025 (Banque PT, ENS&nbsp;Paris-Saclay). À adapter au système tiré — ne pas réciter.</div>`;
+  sideEl.querySelectorAll('.side-link').forEach(a=>{
+    a.onclick=()=>{
+      const t=document.getElementById(a.dataset.sec);
+      if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+      sideEl.classList.remove('mobile-open');
+    };
+  });
+}
+
+let spyObs=null;
+function setupSpy(){
+  if(spyObs)spyObs.disconnect();
+  const links=[...sideEl.querySelectorAll('.side-link')];
+  const map={};links.forEach(l=>map[l.dataset.sec]=l);
+  spyObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const l=map[e.target.id]; if(l)l.classList.add('active');
+      }
+    });
+  },{rootMargin:'-110px 0px -65% 0px',threshold:0});
+  contentEl.querySelectorAll('.section').forEach(s=>spyObs.observe(s));
+}
+
+function selectTab(i){
+  if(i===activeTab && !document.querySelector('.tab.active'))return;
+  activeTab=i;
+  tabsEl.querySelectorAll('.tab').forEach((t,k)=>t.classList.toggle('active',k===i));
+  $('#search').value='';
+  renderContent();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* search (within active tab) */
+$('#search').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  let anyVisible=false;
+  contentEl.querySelectorAll('.section').forEach(sec=>{
+    let secVisible=false;
+    sec.querySelectorAll('.card').forEach(card=>{
+      const match=!q || card.dataset.search.includes(q) || card.querySelector('.card-title').textContent.toLowerCase().includes(q);
+      card.style.display=match?'':'none';
+      if(match){secVisible=true;anyVisible=true;
+        if(q){card.classList.add('open');}else{card.classList.remove('open');}
+      }
+    });
+    sec.style.display=secVisible?'':'none';
+  });
+  let emp=$('#emptyState');
+  if(!anyVisible){
+    if(!emp){
+      emp=document.createElement('div');emp.id='emptyState';emp.className='empty';
+      emp.innerHTML=`<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><div>Aucune fiche ne correspond à «&nbsp;${q}&nbsp;» dans cet onglet.</div>`;
+      contentEl.appendChild(emp);
+    }
+  }else if(emp){emp.remove();}
+});
+
+/* theme */
+const moonPath='<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>';
+const sunPath='<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+$('#themeBtn').onclick=()=>{
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  $('#iconMoon').innerHTML=next==='dark'?moonPath:sunPath;
+};
+
+footEl.innerHTML=`<strong>Coach TP SII</strong> — outil de révision pour l'épreuve orale de TP de Sciences Industrielles (4 h, Banque PT, site ENS Paris-Saclay). Contenu orienté performance orale, synthétisé à partir des fiches systèmes de la promo et du rapport d'épreuve 2025. Le jury déconseille fortement de réciter une leçon : utilise ces formulations comme socle, pas comme script.`;
+
+/* init */
+renderContent();
+window.addEventListener('DOMContentLoaded',()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(contentEl,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  }
+});
+</script>
+</body>
+</html>
